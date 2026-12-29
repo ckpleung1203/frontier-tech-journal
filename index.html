@@ -459,6 +459,18 @@ html, body { height: 100%; height: 100dvh; overflow: hidden; }
   .sheet, .page { height: min(100dvh, 880px); max-height: min(100dvh, 880px); }
 }
 
+
+/* chapter-scroll-v3-20261229 */
+html,body{height:100%;height:100dvh;overflow:hidden;}
+#stage{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;padding:0;}
+#book{width:100vw;height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;border-radius:0;}
+.sheet{position:absolute;inset:0;width:100%;height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;}
+.sheet.active{display:block;}
+.page{position:relative;width:100%;height:100dvh;max-height:100dvh;min-height:0;display:block;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;touch-action:pan-y!important;overscroll-behavior-y:contain;padding-bottom:calc(92px + env(safe-area-inset-bottom));}
+.body{display:block;height:auto;max-height:none;min-height:0;overflow:visible!important;}
+.sheet.cover .page,.page.cover{overflow:hidden!important;}
+@media(min-width:521px){#stage{padding:18px;}#book{width:min(100vw,480px);height:min(100dvh,880px);border-radius:18px;}.sheet,.page{height:min(100dvh,880px);max-height:min(100dvh,880px);}}
+
 </style>
 <!-- build-fixed-link-20261229-0155 -->
 </head>
@@ -1195,5 +1207,76 @@ html, body { height: 100%; height: 100dvh; overflow: hidden; }
   sync();
 })();
 </script>
+
+<script>
+(function(){
+  const activePage = () => {
+    const sheet = document.querySelector('.sheet.active');
+    return sheet ? sheet.querySelector('.page') : null;
+  };
+  let startY = null, startScroll = 0, dragging = false;
+  function isScrollable(page){
+    return page && !page.classList.contains('cover') && page.scrollHeight > page.clientHeight + 2;
+  }
+  document.addEventListener('touchstart', function(e){
+    const page = activePage();
+    if(!isScrollable(page) || e.target.closest('a,button,input,textarea,.toc-row')) return;
+    const t=e.changedTouches[0];
+    startY=t.clientY; startScroll=page.scrollTop; dragging=true;
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    const page=activePage();
+    if(!dragging || !isScrollable(page)) return;
+    const t=e.changedTouches[0];
+    const dy=startY-t.clientY;
+    // Native scrolling is allowed when the page can move in that direction.
+    const canDown = dy > 0 && page.scrollTop + page.clientHeight < page.scrollHeight - 1;
+    const canUp = dy < 0 && page.scrollTop > 1;
+    if(canDown || canUp) return;
+    // At boundary, let the browser handle overscroll instead of forcing page turn.
+  }, {passive:true});
+  document.addEventListener('touchend', function(){ dragging=false; startY=null; }, {passive:true});
+  // Wheel fallback for desktop and embedded webviews.
+  document.addEventListener('wheel', function(e){
+    const page=activePage();
+    if(!isScrollable(page)) return;
+    const before=page.scrollTop;
+    page.scrollTop += e.deltaY;
+    if(page.scrollTop !== before) e.preventDefault();
+  }, {passive:false});
+  // Keep the active page's scroll position stable after render.
+  const observer=new MutationObserver(()=>{
+    const page=activePage();
+    if(page && !page.classList.contains('cover')) page.style.overflowY='auto';
+  });
+  observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+
+<script>
+/* chapter-touch-scroll-v3 */
+(function(){
+  const activePage = () => {
+    const sheet = document.querySelector('.sheet.active');
+    return sheet ? sheet.querySelector('.page') : null;
+  };
+  function isScrollable(page){
+    return page && !page.classList.contains('cover') && page.scrollHeight > page.clientHeight + 2;
+  }
+  document.addEventListener('wheel', function(e){
+    const page=activePage();
+    if(!isScrollable(page)) return;
+    const before=page.scrollTop;
+    page.scrollTop += e.deltaY;
+    if(page.scrollTop !== before) e.preventDefault();
+  }, {passive:false});
+  new MutationObserver(()=>{
+    const page=activePage();
+    if(page && !page.classList.contains('cover')) page.style.overflowY='auto';
+  }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body>
 </html>
