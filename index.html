@@ -426,27 +426,20 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 .video-item>p{margin:8px 0 0;font-family:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;font-size:15.5px;line-height:1.82;text-align:justify;color:#34302a;}
 
 
-/* scroll-only-fix-20261229 */
+.sheet,.page:not(.cover){height:min(100dvh,880px)!important;max-height:min(100dvh,880px)!important;}
+}
+
+
+/* chapter-scroll-v3-20261229 */
 html,body{height:100%;height:100dvh;overflow:hidden;}
-#stage{height:100dvh;min-height:0;}
-#book{height:100dvh!important;max-height:100dvh!important;min-height:0!important;}
-.sheet{position:absolute;inset:0;height:100dvh;max-height:100dvh;min-height:0;}
-.sheet.active{display:block!important;}
-.page:not(.cover){
-  height:100dvh!important;max-height:100dvh!important;min-height:0!important;
-  display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
-  -webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;
-  padding-bottom:calc(92px + env(safe-area-inset-bottom))!important;
-}
-.page:not(.cover) .body{
-  display:block!important;flex:none!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;
-  padding-bottom:24px!important;
-}
-.sheet.cover,.page.cover{overflow:hidden!important;}
-@media(min-width:521px){
-  #book{height:min(100dvh,880px)!important;max-height:min(100dvh,880px)!important;}
-  .sheet,.page:not(.cover){height:min(100dvh,880px)!important;max-height:min(100dvh,880px)!important;}
-}
+#stage{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;padding:0;}
+#book{width:100vw;height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;border-radius:0;}
+.sheet{position:absolute;inset:0;width:100%;height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;}
+.sheet.active{display:block;}
+.page{position:relative;width:100%;height:100dvh;max-height:100dvh;min-height:0;display:block;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;touch-action:pan-y!important;overscroll-behavior-y:contain;padding-bottom:calc(92px + env(safe-area-inset-bottom));}
+.body{display:block;height:auto;max-height:none;min-height:0;overflow:visible!important;}
+.sheet.cover .page,.page.cover{overflow:hidden!important;}
+@media(min-width:521px){#stage{padding:18px;}#book{width:min(100vw,480px);height:min(100dvh,880px);border-radius:18px;}.sheet,.page{height:min(100dvh,880px);max-height:min(100dvh,880px);}}
 
 </style>
 <!-- build-fixed-link-20261229-0155 -->
@@ -1173,5 +1166,30 @@ html,body{height:100%;height:100dvh;overflow:hidden;}
   sync();
 })();
 </script>
+
+<script>
+/* chapter-touch-scroll-v3 */
+(function(){
+  const activePage = () => {
+    const sheet = document.querySelector('.sheet.active');
+    return sheet ? sheet.querySelector('.page') : null;
+  };
+  function isScrollable(page){
+    return page && !page.classList.contains('cover') && page.scrollHeight > page.clientHeight + 2;
+  }
+  document.addEventListener('wheel', function(e){
+    const page=activePage();
+    if(!isScrollable(page)) return;
+    const before=page.scrollTop;
+    page.scrollTop += e.deltaY;
+    if(page.scrollTop !== before) e.preventDefault();
+  }, {passive:false});
+  new MutationObserver(()=>{
+    const page=activePage();
+    if(page && !page.classList.contains('cover')) page.style.overflowY='auto';
+  }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body>
 </html>
