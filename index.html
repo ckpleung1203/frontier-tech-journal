@@ -423,6 +423,22 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 .video-item > a { display: inline; font-family: "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif; font-size: 18px; line-height: 1.48; font-weight: 900; color: #3d3527; text-decoration: underline; text-underline-offset: .18em; }
 .video-item > p { margin: 8px 0 0; font-family: "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif; font-size: 15.5px; line-height: 1.82; text-align: justify; color: #34302a; }
 
+
+/* chapter-scroll-fix-20261229 */
+html, body { height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+#stage { height: 100dvh; min-height: 0; }
+#book { height: 100dvh !important; max-height: 100dvh !important; min-height: 0 !important; }
+.sheet { inset: 0 !important; height: 100% !important; max-height: 100% !important; min-height: 0 !important; }
+.sheet.active { display: flex !important; flex-direction: column !important; }
+.page { height: 100% !important; max-height: 100% !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; }
+.body { flex: 1 1 auto !important; width: 100% !important; min-height: 0 !important; max-height: 100% !important; height: auto !important; overflow-y: auto !important; overflow-x: hidden !important; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior-y: contain; }
+.header, .footer { flex: 0 0 auto !important; }
+@media (max-width: 520px) {
+  #stage { padding: 0 !important; }
+  #book { width: 100vw !important; height: 100dvh !important; border-radius: 0 !important; }
+  .body { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
 </style>
 <!-- build-fixed-link-20261229-0155 -->
 </head>
@@ -1049,13 +1065,24 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
       goTo(target, target > current ? 'next' : 'prev');
     }));
 
-    let touchStartX = null;
-    document.getElementById('book').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    let touchStart = null;
+    document.getElementById('book').addEventListener('touchstart', e => {
+      const t = e.changedTouches[0];
+      touchStart = { x: t.clientX, y: t.clientY, target: e.target };
+    }, { passive: true });
     document.getElementById('book').addEventListener('touchend', e => {
-      if (touchStartX === null) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 55) goTo(current + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
-      touchStartX = null;
+      if (!touchStart) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStart.x;
+      const dy = t.clientY - touchStart.y;
+      const body = touchStart.target.closest && touchStart.target.closest('.body');
+      const atTop = body ? body.scrollTop <= 1 : true;
+      const atBottom = body ? body.scrollTop + body.clientHeight >= body.scrollHeight - 1 : true;
+      const verticalBlocked = body && ((dy < 0 && !atBottom) || (dy > 0 && !atTop));
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25 && !verticalBlocked) {
+        goTo(current + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+      }
+      touchStart = null;
     }, { passive: true });
     document.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') goTo(current + 1, 'next');
