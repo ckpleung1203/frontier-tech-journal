@@ -425,6 +425,29 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 .video-item>a{display:inline;font-family:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;font-size:18px;line-height:1.48;font-weight:900;color:#3d3527;text-decoration:underline;text-underline-offset:.18em;}
 .video-item>p{margin:8px 0 0;font-family:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;font-size:15.5px;line-height:1.82;text-align:justify;color:#34302a;}
 
+
+/* scroll-only-fix-20261229 */
+html,body{height:100%;height:100dvh;overflow:hidden;}
+#stage{height:100dvh;min-height:0;}
+#book{height:100dvh!important;max-height:100dvh!important;min-height:0!important;}
+.sheet{position:absolute;inset:0;height:100dvh;max-height:100dvh;min-height:0;}
+.sheet.active{display:block!important;}
+.page:not(.cover){
+  height:100dvh!important;max-height:100dvh!important;min-height:0!important;
+  display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom))!important;
+}
+.page:not(.cover) .body{
+  display:block!important;flex:none!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;
+  padding-bottom:24px!important;
+}
+.sheet.cover,.page.cover{overflow:hidden!important;}
+@media(min-width:521px){
+  #book{height:min(100dvh,880px)!important;max-height:min(100dvh,880px)!important;}
+  .sheet,.page:not(.cover){height:min(100dvh,880px)!important;max-height:min(100dvh,880px)!important;}
+}
+
 </style>
 <!-- build-fixed-link-20261229-0155 -->
 </head>
