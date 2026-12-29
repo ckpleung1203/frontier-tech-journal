@@ -439,6 +439,26 @@ html, body { height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior
   .body { padding-left: 20px !important; padding-right: 20px !important; }
 }
 
+
+/* chapter-scroll-v2-20261229 */
+html, body { height: 100%; height: 100dvh; overflow: hidden; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100dvh; min-height: 0; padding: 0; display: block; }
+#book { position: relative; width: 100vw; height: 100dvh; max-height: 100dvh; min-height: 0; border-radius: 0; overflow: hidden; }
+.sheet { position: absolute; inset: 0; width: 100%; height: 100dvh; max-height: 100dvh; min-height: 0; display: none; overflow: hidden; }
+.sheet.active { display: block; }
+.page { position: relative; width: 100%; height: 100dvh; max-height: 100dvh; min-height: 0; display: block; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior-y: contain; padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+.body { display: block; width: 100%; height: auto; max-height: none; min-height: 0; overflow: visible; padding: 22px 20px 28px; }
+.header { position: static; }
+.footer { position: static; padding: 18px 0 24px; }
+.toolbar { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 80; }
+.sheet.cover .page, .page.cover { overflow: hidden; }
+.sheet.cover .body { padding-bottom: 28px; }
+@media (min-width: 521px) {
+  #stage { padding: 18px; }
+  #book { width: min(100vw, 480px); height: min(100dvh, 880px); border-radius: 18px; }
+  .sheet, .page { height: min(100dvh, 880px); max-height: min(100dvh, 880px); }
+}
+
 </style>
 <!-- build-fixed-link-20261229-0155 -->
 </head>
