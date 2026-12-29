@@ -433,24 +433,30 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 #book{width:min(100vw,480px);height:min(100dvh,880px);border-radius:18px;}.sheet,.page{height:min(100dvh,880px);max-height:min(100dvh,880px);}}
 
 
-/* document-scroll-final-20261229 */
+.page{min-height:calc(100dvh - 36px)!important;}}
+
+
+/* chapter-padding-final-20261229 */
 html,body{height:auto!important;min-height:100%!important;overflow:visible!important;background:#e9e2d5;}
 #stage{position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;display:block!important;padding:0!important;overflow:visible!important;}
 #book{position:relative!important;width:100vw!important;max-width:480px!important;height:auto!important;min-height:100dvh!important;max-height:none!important;margin:0 auto!important;border-radius:0!important;overflow:visible!important;}
 .sheet{position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;display:none!important;}
 .sheet.active{display:block!important;}
-.page{position:relative!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;display:block!important;overflow:visible!important;padding-bottom:92px!important;}
+.page{position:relative!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;display:block!important;overflow:visible!important;padding:0!important;}
+.header{margin:0 20px!important;padding-left:0!important;padding-right:0!important;}
 .body{display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:22px 20px 28px!important;}
-.header{margin-left:20px!important;margin-right:20px!important;}
 .chapter-head,.chapter-intro,.topic-hero,.topic-articles,.topic-article{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;}
-.chapter-intro{font-size:16px!important;line-height:1.82!important;text-align:left!important;}
-.topic-hero{margin:0 0 18px!important;}
+.topic-hero{margin:0 0 18px!important;border-radius:0!important;}
+.topic-hero img{width:100%!important;display:block!important;}
+.chapter-intro{margin:0 0 16px!important;font-size:16px!important;line-height:1.82!important;text-align:left!important;}
 .topic-articles{margin:18px 0 8px!important;gap:18px!important;}
 .topic-article{padding:20px!important;margin:0 0 18px!important;}
 .topic-article p{font-size:16px!important;line-height:1.82!important;text-align:left!important;}
-.topic-article h3{font-size:20px!important;line-height:1.45!important;}
 .toolbar{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;}
-@media(min-width:521px){#book{margin:18px auto!important;border-radius:18px!important;min-height:calc(100dvh - 36px)!important;}.page{min-height:calc(100dvh - 36px)!important;}}
+@media(min-width:521px){
+  #book{margin:18px auto!important;border-radius:18px!important;min-height:calc(100dvh - 36px)!important;}
+  .page{min-height:calc(100dvh - 36px)!important;}
+}
 
 </style>
 <!-- build-fixed-link-20261229-0155 -->
