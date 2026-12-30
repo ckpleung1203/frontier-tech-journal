@@ -294,6 +294,24 @@
 .search-result span{display:block;font-size:12px;line-height:1.55;color:#6f6658;}
 .search-result mark{background:#f2d98d;color:#25221d;border-radius:3px;padding:0 2px;}
 .search-empty{padding:10px 2px;color:var(--muted);font-size:13px;}
+/* Audiobook (Cantonese-only Web Speech) */
+.tool-group{display:flex;gap:9px;align-items:center;}
+#audioBtn.is-on{border-color:#9a7434;background:#f3e6cf;color:#5d451f;}
+.audio-panel{position:absolute;left:14px;right:14px;bottom:84px;z-index:60;background:rgba(250,246,238,.98);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(20,25,38,.28);padding:13px;display:none;}
+.audio-panel.open{display:block;}
+.audio-title{font:700 13px/1.3 "PingFang TC","Microsoft JhengHei",sans-serif;color:#5d451f;margin-bottom:9px;letter-spacing:.5px;}
+.audio-row{display:flex;gap:8px;align-items:center;margin-top:8px;}
+.audio-btn{appearance:none;border:1px solid rgba(154,116,52,.42);background:#fffaf2;color:#5d451f;border-radius:999px;padding:8px 15px;font:600 13px/1 "PingFang TC","Microsoft JhengHei",sans-serif;cursor:pointer;}
+.audio-btn.primary{background:#5d451f;color:#fbf5ea;border-color:#5d451f;}
+.audio-btn:active{transform:translateY(1px);}
+.audio-btn:disabled{opacity:.45;cursor:default;}
+.audio-field{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:11px;color:#8a7c66;}
+.audio-select{width:100%;min-width:0;border:1px solid #d4c6b1;border-radius:10px;background:#fffdf8;color:var(--ink);padding:8px 10px;font:13px/1.3 "PingFang TC","Microsoft JhengHei",sans-serif;outline:none;}
+.audio-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,116,52,.12);}
+.audio-check{display:flex;gap:7px;align-items:center;margin-top:10px;font-size:12px;line-height:1.4;color:#6f6658;cursor:pointer;}
+.audio-status{margin:9px 2px 0;font-size:12px;line-height:1.55;color:#6f6658;}
+.audio-status.err{color:#9a3b2e;font-weight:700;}
+@media (max-width:380px){.tool-btn{padding:9px 11px;font-size:12px;}.audio-panel{bottom:80px;}}
 
 
 /* FINAL LAYOUT: browser-safe, no overlap, no cover controls */
@@ -1038,7 +1056,33 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 <div class="search-results" id="searchResults"></div>
 </div><div aria-label="頁面工具" class="toolbar toolbar">
 <button class="tool-btn" id="jumpContentBtn" type="button">目錄</button>
+<span class="tool-group">
 <button class="tool-btn" id="searchBtn" type="button">文字搜尋</button>
+<button class="tool-btn" id="audioBtn" type="button" aria-pressed="false" title="開啟／關閉有聲書（僅粵語）">有聲書：關</button>
+</span>
+</div>
+<div aria-label="有聲書控制" class="audio-panel" id="audioPanel" role="dialog">
+<div class="audio-title">有聲書（僅粵語）</div>
+<div class="audio-row">
+<button class="audio-btn primary" id="audioPlay" type="button">播放</button>
+<button class="audio-btn" id="audioStop" type="button">停止</button>
+</div>
+<div class="audio-row">
+<label class="audio-field">粵語語音
+<select class="audio-select" id="audioVoice"></select>
+</label>
+<label class="audio-field">語速
+<select class="audio-select" id="audioRate">
+<option value="0.8">0.8×</option>
+<option value="1" selected>1.0×</option>
+<option value="1.15">1.15×</option>
+<option value="1.3">1.3×</option>
+<option value="1.5">1.5×</option>
+</select>
+</label>
+</div>
+<label class="audio-check"><input id="audioAuto" type="checkbox" checked>翻頁後自動接續朗讀（播放中翻頁）</label>
+<div class="audio-status" id="audioStatus">開啟後按「播放」朗讀目前頁面；只會使用粵語語音。</div>
 </div></div>
 </div>
 <script>
@@ -1212,6 +1256,270 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
   }
   new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   sync();
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var audioBtn=document.getElementById('audioBtn');
+  var panel=document.getElementById('audioPanel');
+  var playBtn=document.getElementById('audioPlay');
+  var stopBtn=document.getElementById('audioStop');
+  var voiceSel=document.getElementById('audioVoice');
+  var rateSel=document.getElementById('audioRate');
+  var autoChk=document.getElementById('audioAuto');
+  var statusEl=document.getElementById('audioStatus');
+  var NO_VOICE_MSG='此裝置未安裝廣東話語音，無法朗讀；請在系統設定安裝粵語（香港）語音後再試。';
+  var supported=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+  if(!supported){
+    audioBtn.disabled=true; audioBtn.textContent='有聲書：不支援';
+    audioBtn.title='此瀏覽器不支援 Web Speech 語音朗讀';
+    playBtn.disabled=true;
+    setStatus(NO_VOICE_MSG,true);
+    return;
+  }
+  var synth=window.speechSynthesis;
+  var cantonese=[];
+  var selectedVoice=null;
+  var selectedURI=null;
+  var rate=1;
+  var autoContinue=true;
+  var wantPlay=false;
+  var state='idle'; /* idle | playing | paused */
+  var chunks=[];
+  var idx=0;
+  var session=0;
+  var lastProgress=Date.now();
+
+  function setStatus(msg,isErr){
+    statusEl.textContent=msg;
+    statusEl.classList.toggle('err',!!isErr);
+  }
+  function isCantonese(v){
+    var lang=(v.lang||'').toLowerCase().replace('_','-');
+    var name=(v.name||'').toLowerCase();
+    if(/^(yue|zh-yue|yue-hk|zh-hk|zh-hant-hk|zh-hk-hant)(-|$)/.test(lang)) return true;
+    if(/cantonese|粵|廣東|广东|hong\s?kong|香港/.test(name)) return true;
+    return false;
+  }
+  function refreshVoices(){
+    var all=synth.getVoices()||[];
+    cantonese=all.filter(isCantonese);
+    voiceSel.innerHTML='';
+    if(!cantonese.length){
+      var o0=document.createElement('option');
+      o0.value=''; o0.textContent='此裝置未安裝廣東話語音';
+      voiceSel.appendChild(o0);
+      voiceSel.disabled=true; playBtn.disabled=true;
+      selectedVoice=null; selectedURI=null;
+      setStatus(NO_VOICE_MSG,true);
+    }else{
+      voiceSel.disabled=false; playBtn.disabled=false;
+      var auto=document.createElement('option');
+      auto.value='__auto__'; auto.textContent='系統預設粵語語音';
+      voiceSel.appendChild(auto);
+      cantonese.forEach(function(v,i){
+        var o=document.createElement('option');
+        o.value=String(i);
+        o.textContent=(v.name||'粵語')+' · '+(v.lang||'');
+        voiceSel.appendChild(o);
+      });
+      var keep=-1;
+      if(selectedURI){ keep=cantonese.findIndex(function(v){return v.voiceURI===selectedURI;}); }
+      if(keep>=0){ voiceSel.value=String(keep); selectedVoice=cantonese[keep]; }
+      else{ voiceSel.value='__auto__'; selectedVoice=cantonese[0]; selectedURI=selectedVoice.voiceURI; }
+      setStatus('已偵測到粵語語音：'+(selectedVoice.name||selectedVoice.lang)+'。按「播放」朗讀目前頁面。',false);
+    }
+    updateBtn();
+  }
+  function updateBtn(){
+    if(!supported){ audioBtn.textContent='有聲書：不支援'; return; }
+    if(!panel.classList.contains('open')){ audioBtn.textContent='有聲書：關'; }
+    else if(!cantonese.length){ audioBtn.textContent='有聲書：無粵語'; }
+    else if(state==='playing'){ audioBtn.textContent='有聲書：播放中'; }
+    else if(state==='paused'){ audioBtn.textContent='有聲書：暫停'; }
+    else{ audioBtn.textContent='有聲書：開'; }
+    audioBtn.classList.toggle('is-on',panel.classList.contains('open'));
+    playBtn.textContent=(state==='playing')?'暫停':'播放';
+  }
+  function currentSheet(){ return document.querySelector('.sheet.active'); }
+  function visibleText(root){
+    var skip={SCRIPT:1,STYLE:1,NOSCRIPT:1,IMG:1,SVG:1,CANVAS:1,VIDEO:1,AUDIO:1,IFRAME:1,OBJECT:1,EMBED:1,PICTURE:1,SOURCE:1};
+    var block='button,input,select,textarea,.toolbar,.search-panel,.audio-panel,.olbar,[aria-hidden="true"],.no-speak,.footer';
+    var out=[];
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentElement;
+        if(!p) return NodeFilter.FILTER_REJECT;
+        if(skip[p.tagName]) return NodeFilter.FILTER_REJECT;
+        if(p.closest&&p.closest(block)) return NodeFilter.FILTER_REJECT;
+        if(p.closest&&p.closest('[hidden]')) return NodeFilter.FILTER_REJECT;
+        var st=p.getAttribute('style')||'';
+        if(/display\s*:\s*none|visibility\s*:\s*hidden/.test(st)) return NodeFilter.FILTER_REJECT;
+        var t=n.nodeValue.replace(/\s+/g,' ').trim();
+        if(!t) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while((node=walker.nextNode())){ out.push(node.nodeValue.trim()); }
+    return out.join(' ').replace(/\s+/g,' ');
+  }
+  function chunkText(text,max){
+    max=max||300;
+    var sentences=text.match(/[^。！？!?；;…]+[。！？!?；;…]?/g)||[text];
+    var chunks=[]; var cur='';
+    sentences.forEach(function(s){
+      s=s.trim(); if(!s) return;
+      if(s.length>max){
+        if(cur){ chunks.push(cur); cur=''; }
+        for(var i=0;i<s.length;i+=max){ chunks.push(s.slice(i,i+max)); }
+        return;
+      }
+      if(cur && (cur+' '+s).length>max){ chunks.push(cur); cur=s; }
+      else{ cur=cur?cur+' '+s:s; }
+    });
+    if(cur) chunks.push(cur);
+    return chunks;
+  }
+  function buildForPage(){
+    var sheet=currentSheet();
+    if(!sheet) return [];
+    var body=sheet.querySelector('.body')||sheet;
+    return chunkText(visibleText(body));
+  }
+  function speakIndex(i){
+    if(!wantPlay) return;
+    if(!cantonese.length||!selectedVoice){ setStatus(NO_VOICE_MSG,true); stop(); return; }
+    if(i>=chunks.length){ finishPage(); return; }
+    idx=i;
+    var my=session;
+    var u=new SpeechSynthesisUtterance(chunks[i]);
+    u.lang=selectedVoice.lang||'yue-HK';
+    u.voice=selectedVoice;
+    u.rate=rate; u.pitch=1;
+    u.onend=function(){ if(my!==session||!wantPlay||state!=='playing') return; speakIndex(i+1); };
+    u.onerror=function(e){
+      if(my!==session) return;
+      if(e&&(e.error==='canceled'||e.error==='interrupted')) return;
+      speakIndex(i+1);
+    };
+    lastProgress=Date.now();
+    synth.speak(u);
+  }
+  function finishPage(){
+    wantPlay=false; state='idle'; updateBtn();
+    setStatus('本頁朗讀完畢。翻頁後可繼續，或按「播放」重讀。',false);
+  }
+  function startPage(){
+    if(!cantonese.length||!selectedVoice){ setStatus(NO_VOICE_MSG,true); return; }
+    var sheet=currentSheet();
+    if(!sheet){ setStatus('目前沒有可朗讀的頁面。',true); return; }
+    chunks=buildForPage(); idx=0;
+    session++; wantPlay=true; state='playing';
+    try{ synth.cancel(); }catch(e){}
+    updateBtn();
+    setStatus('正在朗讀目前頁面…',false);
+    setTimeout(function(){ if(wantPlay&&state==='playing') speakIndex(0); },90);
+  }
+  function pause(){
+    if(state!=='playing') return;
+    try{ synth.pause(); }catch(e){}
+    state='paused'; updateBtn(); setStatus('已暫停。按「播放」繼續。',false);
+  }
+  function resume(){
+    if(state!=='paused') return;
+    state='playing';
+    try{ synth.resume(); }catch(e){}
+    updateBtn();
+  }
+  function stop(){
+    wantPlay=false; state='idle'; session++;
+    try{ synth.cancel(); }catch(e){}
+    chunks=[]; idx=0; updateBtn();
+    setStatus('已停止。',false);
+  }
+  audioBtn.addEventListener('click',function(){
+    if(!supported) return;
+    var open=panel.classList.toggle('open');
+    audioBtn.setAttribute('aria-pressed',open?'true':'false');
+    if(open){
+      var sp=document.getElementById('searchPanel');
+      if(sp&&sp.classList.contains('open')){ var sc=document.getElementById('searchClose'); if(sc) sc.click(); }
+      refreshVoices(); if(!cantonese.length) setStatus(NO_VOICE_MSG,true);
+    }
+    else{ stop(); }
+    updateBtn();
+  });
+  var searchBtn=document.getElementById('searchBtn');
+  if(searchBtn) searchBtn.addEventListener('click',function(){
+    if(panel.classList.contains('open')){
+      panel.classList.remove('open');
+      audioBtn.setAttribute('aria-pressed','false');
+      stop(); updateBtn();
+    }
+  });
+  playBtn.addEventListener('click',function(){
+    if(!cantonese.length){ setStatus(NO_VOICE_MSG,true); return; }
+    if(state==='playing') pause();
+    else if(state==='paused') resume();
+    else startPage();
+  });
+  stopBtn.addEventListener('click',stop);
+  voiceSel.addEventListener('change',function(){
+    var val=voiceSel.value;
+    if(val==='__auto__'){ selectedVoice=cantonese[0]||null; }
+    else{ selectedVoice=cantonese[Number(val)]||null; }
+    selectedURI=selectedVoice?selectedVoice.voiceURI:null;
+    if(wantPlay) startPage(); else updateBtn();
+  });
+  rateSel.addEventListener('change',function(){
+    rate=parseFloat(rateSel.value)||1;
+    if(wantPlay) startPage();
+  });
+  autoChk.addEventListener('change',function(){ autoContinue=autoChk.checked; });
+  if('onvoiceschanged' in synth) synth.onvoiceschanged=refreshVoices;
+  synth.addEventListener('voiceschanged',refreshVoices);
+  setTimeout(refreshVoices,400);
+  setTimeout(refreshVoices,1600);
+
+  /* 翻頁：播放中且開啟自動接續則朗讀新頁；暫停中翻頁則停止；封面停止並隱藏面板 */
+  var lastSheet=currentSheet();
+  if(lastSheet&&lastSheet.classList.contains('cover')) panel.style.visibility='hidden';
+  var sheetObs=new MutationObserver(function(){
+    var a=currentSheet();
+    if(a===lastSheet) return;
+    lastSheet=a;
+    if(!a) return;
+    var cover=a.classList.contains('cover');
+    panel.style.visibility=cover?'hidden':'visible';
+    if(cover){ if(wantPlay) stop(); return; }
+    if(wantPlay){
+      if(state==='playing'){ if(autoContinue) startPage(); else stop(); }
+      else if(state==='paused'){ stop(); }
+    }
+  });
+  document.querySelectorAll('.sheet').forEach(function(s){
+    sheetObs.observe(s,{attributes:true,attributeFilter:['class']});
+  });
+
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden&&state==='playing') pause();
+  });
+  window.addEventListener('beforeunload',function(){ try{ synth.cancel(); }catch(e){} });
+
+  /* 對抗 Chrome／iOS 長時間暫停或中斷：定時 resume，卡住時重讀目前片段 */
+  setInterval(function(){
+    if(!wantPlay||state!=='playing') return;
+    if(synth.paused){ try{ synth.resume(); }catch(e){} return; }
+    if(!synth.speaking&&!synth.pending&&Date.now()-lastProgress>6000){
+      session++;
+      if(idx<chunks.length) speakIndex(idx);
+    }
+  },4000);
+
+  refreshVoices();
+  updateBtn();
 })();
 </script>
 </body>
