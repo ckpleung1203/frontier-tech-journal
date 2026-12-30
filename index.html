@@ -311,6 +311,11 @@
 .audio-check{display:flex;gap:7px;align-items:center;margin-top:10px;font-size:12px;line-height:1.4;color:#6f6658;cursor:pointer;}
 .audio-status{margin:9px 2px 0;font-size:12px;line-height:1.55;color:#6f6658;}
 .audio-status.err{color:#9a3b2e;font-weight:700;}
+.audio-mini-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;}
+.audio-btn.ghost{background:transparent;color:#5d451f;border-color:rgba(154,116,52,.5);padding:7px 12px;font-size:12px;}
+.audio-hint{margin:7px 2px 0;font-size:11px;line-height:1.5;color:#8a7c66;}
+.audio-debug{margin-top:10px;}
+.audio-debug pre{max-height:150px;overflow:auto;margin:0;background:#fffaf2;border:1px solid #e2d6c5;border-radius:10px;padding:8px 10px;font:10.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#6f6658;white-space:pre-wrap;word-break:break-all;}
 @media (max-width:380px){.tool-btn{padding:9px 11px;font-size:12px;}.audio-panel{bottom:80px;}}
 
 
@@ -1058,17 +1063,17 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 <button class="tool-btn" id="jumpContentBtn" type="button">目錄</button>
 <span class="tool-group">
 <button class="tool-btn" id="searchBtn" type="button">文字搜尋</button>
-<button class="tool-btn" id="audioBtn" type="button" aria-pressed="false" title="開啟／關閉有聲書（僅粵語）">有聲書：關</button>
+<button class="tool-btn" id="audioBtn" type="button" aria-pressed="false" title="開啟／關閉有聲書（粵語優先，可手動選語音）">有聲書：關</button>
 </span>
 </div>
 <div aria-label="有聲書控制" class="audio-panel" id="audioPanel" role="dialog">
-<div class="audio-title">有聲書（僅粵語）</div>
+<div class="audio-title">有聲書（粵語優先，可手動選語音）</div>
 <div class="audio-row">
 <button class="audio-btn primary" id="audioPlay" type="button">播放</button>
 <button class="audio-btn" id="audioStop" type="button">停止</button>
 </div>
 <div class="audio-row">
-<label class="audio-field">粵語語音
+<label class="audio-field">語音（自動優先粵語）
 <select class="audio-select" id="audioVoice"></select>
 </label>
 <label class="audio-field">語速
@@ -1081,8 +1086,15 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 </select>
 </label>
 </div>
+<div class="audio-mini-row">
+<button class="audio-btn ghost" id="audioTest" type="button">測試語音</button>
+<button class="audio-btn ghost" id="audioRedetect" type="button">重新偵測語音</button>
+<button class="audio-btn ghost" id="audioDebugToggle" type="button">除錯資訊</button>
+</div>
 <label class="audio-check"><input id="audioAuto" type="checkbox" checked>翻頁後自動接續朗讀（播放中翻頁）</label>
-<div class="audio-status" id="audioStatus">開啟後按「播放」朗讀目前頁面；只會使用粵語語音。</div>
+<div class="audio-status" id="audioStatus">開啟後按「播放」朗讀目前頁面；會優先選粵語，若未自動偵測到可手動選擇。</div>
+<div class="audio-hint">不會自動改用普通話；若你手動選擇其他語音，請自行確認它是廣東話語音。</div>
+<div class="audio-debug" id="audioDebugWrap" hidden><pre id="audioDebug"></pre></div>
 </div></div>
 </div>
 <script>
@@ -1269,7 +1281,14 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
   var rateSel=document.getElementById('audioRate');
   var autoChk=document.getElementById('audioAuto');
   var statusEl=document.getElementById('audioStatus');
-  var NO_VOICE_MSG='此裝置未安裝廣東話語音，無法朗讀；請在系統設定安裝粵語（香港）語音後再試。';
+  var testBtn=document.getElementById('audioTest');
+  var redetectBtn=document.getElementById('audioRedetect');
+  var debugToggle=document.getElementById('audioDebugToggle');
+  var debugWrap=document.getElementById('audioDebugWrap');
+  var debugPre=document.getElementById('audioDebug');
+  var NO_VOICE_MSG='目前沒有可用語音。可按「重新偵測語音」，或在系統設定安裝粵語語音後再試。';
+  var PICK_MSG='未自動偵測到粵語語音，請先在「語音」下拉手動選擇一個語音；若列表為空請按「重新偵測」。';
+  var TEST_SENTENCE='你好，我係廣東話語音，而家試吓讀一句。';
   var supported=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
   if(!supported){
     audioBtn.disabled=true; audioBtn.textContent='有聲書：不支援';
@@ -1279,6 +1298,7 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
     return;
   }
   var synth=window.speechSynthesis;
+  var allVoices=[];
   var cantonese=[];
   var selectedVoice=null;
   var selectedURI=null;
@@ -1298,47 +1318,84 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
   function isCantonese(v){
     var lang=(v.lang||'').toLowerCase().replace('_','-');
     var name=(v.name||'').toLowerCase();
-    if(/^(yue|zh-yue|yue-hk|zh-hk|zh-hant-hk|zh-hk-hant)(-|$)/.test(lang)) return true;
-    if(/cantonese|粵|廣東|广东|hong\s?kong|香港/.test(name)) return true;
+    var hay=lang+' '+name;
+    if(/yue|cantonese|粵|廣東|广东|香港|hong\s?kong/.test(hay)) return true;
+    if(/(^|[-_])hk([-_.]|$)/.test(lang)&&/zh|chinese|yue/.test(lang)) return true;
     return false;
   }
-  function refreshVoices(){
+  function cantoneseRank(v){
+    var lang=(v.lang||'').toLowerCase().replace('_','-');
+    var name=(v.name||'').toLowerCase();
+    var s=0;
+    if(/^yue(-|$)|^zh-yue/.test(lang)) s+=100;
+    if(/zh-hk|zh-hant-hk|zh-hk-hant/.test(lang)) s+=80;
+    if(/cantonese|粵|廣東|广东/.test(name)) s+=60;
+    if(/香港|hong\s?kong/.test(name)) s+=40;
+    if(/sinji|wan.?lung|gaai|mei.?ling|hok.?kin/.test(name)) s+=30;
+    return s;
+  }
+  function renderDebug(){
+    if(!debugPre) return;
     var all=synth.getVoices()||[];
-    cantonese=all.filter(isCantonese);
+    var lines=['語音數量：'+all.length,'瀏覽器：'+(navigator.userAgent||'')];
+    all.forEach(function(v,i){
+      lines.push((i+1)+'. '+(v.name||'?')+' | '+(v.lang||'?')+' | '+(v.voiceURI||'?')+(isCantonese(v)?'  [粵]':''));
+    });
+    if(!all.length) lines.push('getVoices() 回傳空。部分華為 WebView 需點「重新偵測」、先觸發一次朗讀或重開面板後才會載入。');
+    debugPre.textContent=lines.join('\n');
+  }
+  function refreshVoices(){
+    allVoices=synth.getVoices()||[];
+    cantonese=allVoices.filter(isCantonese);
+    cantonese.sort(function(a,b){return cantoneseRank(b)-cantoneseRank(a);});
     voiceSel.innerHTML='';
-    if(!cantonese.length){
+    playBtn.disabled=false;
+    if(!allVoices.length){
       var o0=document.createElement('option');
-      o0.value=''; o0.textContent='此裝置未安裝廣東話語音';
+      o0.value=''; o0.textContent='（暫無語音，請按「重新偵測語音」）';
       voiceSel.appendChild(o0);
-      voiceSel.disabled=true; playBtn.disabled=true;
       selectedVoice=null; selectedURI=null;
       setStatus(NO_VOICE_MSG,true);
     }else{
-      voiceSel.disabled=false; playBtn.disabled=false;
-      var auto=document.createElement('option');
-      auto.value='__auto__'; auto.textContent='系統預設粵語語音';
-      voiceSel.appendChild(auto);
-      cantonese.forEach(function(v,i){
+      if(!cantonese.length){
+        var ph=document.createElement('option');
+        ph.value='__pick__'; ph.textContent='未自動偵測到粵語，請手動選擇語音';
+        voiceSel.appendChild(ph);
+      }
+      var gC=document.createElement('optgroup'); gC.label='粵語（自動偵測）';
+      var gO=document.createElement('optgroup'); gO.label='其他語音（可手動選用）';
+      allVoices.forEach(function(v,i){
+        var match=isCantonese(v);
         var o=document.createElement('option');
         o.value=String(i);
-        o.textContent=(v.name||'粵語')+' · '+(v.lang||'');
-        voiceSel.appendChild(o);
+        o.textContent=(match?'【粵】':'')+(v.name||'未命名')+' · '+(v.lang||'')+(match?'':'（非粵語）');
+        (match?gC:gO).appendChild(o);
       });
+      if(gC.children.length) voiceSel.appendChild(gC);
+      if(gO.children.length) voiceSel.appendChild(gO);
       var keep=-1;
-      if(selectedURI){ keep=cantonese.findIndex(function(v){return v.voiceURI===selectedURI;}); }
-      if(keep>=0){ voiceSel.value=String(keep); selectedVoice=cantonese[keep]; }
-      else{ voiceSel.value='__auto__'; selectedVoice=cantonese[0]; selectedURI=selectedVoice.voiceURI; }
-      setStatus('已偵測到粵語語音：'+(selectedVoice.name||selectedVoice.lang)+'。按「播放」朗讀目前頁面。',false);
+      if(selectedURI){ keep=allVoices.findIndex(function(v){return v.voiceURI===selectedURI;}); }
+      if(keep>=0){
+        voiceSel.value=String(keep); selectedVoice=allVoices[keep];
+      }else if(cantonese.length){
+        selectedVoice=cantonese[0]; selectedURI=selectedVoice.voiceURI;
+        voiceSel.value=String(allVoices.indexOf(selectedVoice));
+        setStatus('已自動選用粵語語音：'+(selectedVoice.name||selectedVoice.lang)+'。按「播放」朗讀目前頁面。',false);
+      }else{
+        selectedVoice=null; selectedURI=null; voiceSel.value='__pick__';
+        setStatus('已列出 '+allVoices.length+' 個語音，但未自動辨識到粵語。請在下拉手動選擇你認為是廣東話的語音；不會自動改用普通話。',true);
+      }
     }
+    renderDebug();
     updateBtn();
   }
   function updateBtn(){
     if(!supported){ audioBtn.textContent='有聲書：不支援'; return; }
     if(!panel.classList.contains('open')){ audioBtn.textContent='有聲書：關'; }
-    else if(!cantonese.length){ audioBtn.textContent='有聲書：無粵語'; }
     else if(state==='playing'){ audioBtn.textContent='有聲書：播放中'; }
     else if(state==='paused'){ audioBtn.textContent='有聲書：暫停'; }
-    else{ audioBtn.textContent='有聲書：開'; }
+    else if(selectedVoice){ audioBtn.textContent='有聲書：開'; }
+    else{ audioBtn.textContent='有聲書：待選語音'; }
     audioBtn.classList.toggle('is-on',panel.classList.contains('open'));
     playBtn.textContent=(state==='playing')?'暫停':'播放';
   }
@@ -1390,7 +1447,7 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
   }
   function speakIndex(i){
     if(!wantPlay) return;
-    if(!cantonese.length||!selectedVoice){ setStatus(NO_VOICE_MSG,true); stop(); return; }
+    if(!selectedVoice){ setStatus(PICK_MSG,true); stop(); return; }
     if(i>=chunks.length){ finishPage(); return; }
     idx=i;
     var my=session;
@@ -1412,7 +1469,7 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
     setStatus('本頁朗讀完畢。翻頁後可繼續，或按「播放」重讀。',false);
   }
   function startPage(){
-    if(!cantonese.length||!selectedVoice){ setStatus(NO_VOICE_MSG,true); return; }
+    if(!selectedVoice){ setStatus(PICK_MSG,true); return; }
     var sheet=currentSheet();
     if(!sheet){ setStatus('目前沒有可朗讀的頁面。',true); return; }
     chunks=buildForPage(); idx=0;
@@ -1446,7 +1503,8 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
     if(open){
       var sp=document.getElementById('searchPanel');
       if(sp&&sp.classList.contains('open')){ var sc=document.getElementById('searchClose'); if(sc) sc.click(); }
-      refreshVoices(); if(!cantonese.length) setStatus(NO_VOICE_MSG,true);
+      refreshVoices();
+      if(!allVoices.length) setStatus(NO_VOICE_MSG,true);
     }
     else{ stop(); }
     updateBtn();
@@ -1460,17 +1518,43 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
     }
   });
   playBtn.addEventListener('click',function(){
-    if(!cantonese.length){ setStatus(NO_VOICE_MSG,true); return; }
+    if(!selectedVoice){ setStatus(PICK_MSG,true); try{ voiceSel.focus(); }catch(e){} return; }
     if(state==='playing') pause();
     else if(state==='paused') resume();
     else startPage();
   });
   stopBtn.addEventListener('click',stop);
+  testBtn.addEventListener('click',function(){
+    if(!selectedVoice){ setStatus(PICK_MSG,true); try{ voiceSel.focus(); }catch(e){} return; }
+    try{ synth.cancel(); }catch(e){}
+    var u=new SpeechSynthesisUtterance(TEST_SENTENCE);
+    u.lang=selectedVoice.lang||'yue-HK'; u.voice=selectedVoice; u.rate=rate; u.pitch=1;
+    u.onend=function(){ setStatus('測試語音播放完畢。',false); };
+    u.onerror=function(e){ if(e&&e.error!=='canceled'&&e.error!=='interrupted') setStatus('測試失敗：'+(e.error||'未知錯誤')+'，可嘗試另一個語音。',true); };
+    setStatus('正在測試：'+(selectedVoice.name||selectedVoice.lang),false);
+    synth.speak(u);
+  });
+  redetectBtn.addEventListener('click',function(){
+    setStatus('正在重新偵測語音…',false);
+    try{ synth.getVoices(); }catch(e){}
+    refreshVoices();
+    scheduleVoiceRetries(true);
+  });
+  debugToggle.addEventListener('click',function(){
+    var show=debugWrap.hidden;
+    debugWrap.hidden=!show;
+    debugToggle.textContent=show?'收合除錯資訊':'除錯資訊';
+    if(show) renderDebug();
+  });
   voiceSel.addEventListener('change',function(){
     var val=voiceSel.value;
-    if(val==='__auto__'){ selectedVoice=cantonese[0]||null; }
-    else{ selectedVoice=cantonese[Number(val)]||null; }
-    selectedURI=selectedVoice?selectedVoice.voiceURI:null;
+    if(val==='__pick__'||val===''){
+      selectedVoice=null; selectedURI=null; updateBtn(); setStatus(PICK_MSG,true); return;
+    }
+    var v=allVoices[Number(val)]||null;
+    selectedVoice=v; selectedURI=v?v.voiceURI:null;
+    if(v&&isCantonese(v)) setStatus('已選擇粵語語音：'+(v.name||v.lang)+'。按「播放」朗讀目前頁面。',false);
+    else if(v) setStatus('已手動選擇「'+(v.name||v.lang)+'」。此語音未被自動標記為粵語，請確認它確實是廣東話；系統不會自動改用普通話。',true);
     if(wantPlay) startPage(); else updateBtn();
   });
   rateSel.addEventListener('change',function(){
@@ -1478,10 +1562,27 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
     if(wantPlay) startPage();
   });
   autoChk.addEventListener('change',function(){ autoContinue=autoChk.checked; });
+  var retryLeft=6;
+  function scheduleVoiceRetries(force){
+    if(force) retryLeft=6;
+    if(retryLeft<=0) return;
+    retryLeft--;
+    setTimeout(function(){
+      refreshVoices();
+      if(!allVoices.length && retryLeft>0) scheduleVoiceRetries(false);
+    },700);
+  }
+  function ensureVoiceAfterFlip(){
+    var all=synth.getVoices()||[];
+    if(!all.length){ scheduleVoiceRetries(false); return; }
+    if(selectedVoice && !all.some(function(v){return v.voiceURI===selectedVoice.voiceURI;})){
+      selectedVoice=null; selectedURI=null; refreshVoices();
+    }
+  }
   if('onvoiceschanged' in synth) synth.onvoiceschanged=refreshVoices;
   synth.addEventListener('voiceschanged',refreshVoices);
-  setTimeout(refreshVoices,400);
-  setTimeout(refreshVoices,1600);
+  refreshVoices();
+  scheduleVoiceRetries(true);
 
   /* 翻頁：播放中且開啟自動接續則朗讀新頁；暫停中翻頁則停止；封面停止並隱藏面板 */
   var lastSheet=currentSheet();
@@ -1494,6 +1595,7 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
     var cover=a.classList.contains('cover');
     panel.style.visibility=cover?'hidden':'visible';
     if(cover){ if(wantPlay) stop(); return; }
+    ensureVoiceAfterFlip();
     if(wantPlay){
       if(state==='playing'){ if(autoContinue) startPage(); else stop(); }
       else if(state==='paused'){ stop(); }
@@ -1505,6 +1607,7 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 
   document.addEventListener('visibilitychange',function(){
     if(document.hidden&&state==='playing') pause();
+    else if(!document.hidden){ refreshVoices(); renderDebug(); }
   });
   window.addEventListener('beforeunload',function(){ try{ synth.cancel(); }catch(e){} });
 
