@@ -2,11 +2,21 @@
 
 本目錄存放有聲書的預製音頻、分段文字與清單。播放器已改為**播放預先製作的音頻檔**，不再使用瀏覽器 Web Speech（`speechSynthesis`），也不會在缺少音頻時 fallback 到普通話／國語或任何 TTS。
 
-## 目前狀態（2026-12-31 重新核查）
+## 目前狀態（2026-12-31：22 段音頻已生成並上線）
 
-- 播放器、分段清單、女聲設定與翻頁自動載入均已完成並上線。
-- **尚未把任何音頻 commit／部署到公開網站**。已在本機實測各方案，結論見下方「TTS 方案核查」。
-- 未配置音頻的分段，播放器只會顯示「暫無廣東話音頻」，並列出預定檔案路徑；不會 fallback 普通話或 TTS。
+- **Chapter 6（9 段）與 2026-12-24 創刊號（13 段）共 22 段廣東話女聲 MP3 已生成、接入播放器並部署**，總時長約 53 分鐘。
+- 統一使用 **edge-tts + `zh-HK-HiuMaanNeural`（HiuMaan，廣東話女聲）**，語速 `-5%`，每段對應 `audio/text/<key>.txt` 的純文字稿。
+- **音頻由 edge-tts 合成（呼叫 Microsoft Edge 線上 TTS 端點），僅供個人非商業使用**；該端點非微軟對外授權的 Azure 服務，若日後要商業使用或公開分發，建議改用 Azure AI Speech `zh-HK-HiuMaanNeural` 重新生成。
+- 未配置音頻的分段仍顯示「暫無廣東話音頻」；不會 fallback 普通話或 TTS。
+
+### 已生成音頻清單
+
+| 頁面 | 段數 | 檔案 | 時長 |
+| --- | --- | --- | --- |
+| 第六章 能源與電力系統 | 9 | `audio/ch6/ch6-01.mp3` … `ch6-09.mp3` | 733 秒 + 187～222 秒×8（合計約 39.6 分鐘） |
+| 2026-12-24 創刊號 | 13 | `audio/day01/day01-01.mp3` … `day01-13.mp3` | 48.6～74.4 秒（合計約 13.4 分鐘） |
+
+重新生成或補做其他章節：`python3 audio/generate_tts.py --provider edge --accept-edge-terms --voice zh-HK-HiuMaanNeural --rate=-5% [--page ch6]`
 
 ## TTS 方案核查（2026-12-31，本機 Python 3.12、無 NVIDIA GPU）
 
@@ -56,16 +66,17 @@ audio/
 ├── text/                     每段可直接送 TTS 的純文字（已跳過圖片/base64/腳本/按鈕/工具列）
 │   ├── ch6-01.txt … ch6-09.txt
 │   └── day01-01.txt … day01-13.txt
-├── ch6/                      （待放入）第六章各篇 m4a/mp3
-└── day01/                    （待放入）2026-12-24 創刊號各則新聞 m4a/mp3
+├── generate_tts.py           批量生成腳本（edge-tts / Azure，固定粵語女聲）
+├── ch6/                      第六章 9 段 MP3（ch6-01.mp3 … ch6-09.mp3）
+└── day01/                    2026-12-24 創刊號 13 段 MP3（day01-01.mp3 … day01-13.mp3）
 ```
 
 ## 兩個試版的分段對照
 
 | 頁面 | data-audio-key | 分段數 | 預定檔名 | 說明 |
 | --- | --- | --- | --- | --- |
-| 第六章　能源與電力系統 | `ch6` | 9 篇 | `audio/ch6/ch6-01.m4a` … `ch6-09.m4a` | 每篇專題一個音頻檔 |
-| 2026-12-24 創刊號（DAY 01） | `day01` | 13 則 | `audio/day01/day01-01.m4a` … `day01-13.m4a` | 4 張 YouTube 影片卡無可讀正文，已排除並記錄於 `playlist.json` 的 `skippedVideoCards` |
+| 第六章　能源與電力系統 | `ch6` | 9 篇 | `audio/ch6/ch6-01.mp3` … `ch6-09.mp3` | 每篇專題一個音頻檔 |
+| 2026-12-24 創刊號（DAY 01） | `day01` | 13 則 | `audio/day01/day01-01.mp3` … `day01-13.mp3` | 4 張 YouTube 影片卡無可讀正文，已排除並記錄於 `playlist.json` 的 `skippedVideoCards` |
 
 每段的可讀正文已抽取到 `audio/text/<key>.txt`，可直接作為 TTS 輸入；`playlist.json` 內有每段標題、字數、預定檔名與 `status: "pending"`。
 
@@ -73,8 +84,8 @@ audio/
 
 ### 方式 A：填入清單（推薦，可批量）
 
-1. 把音頻檔放到對應目錄，例如 `audio/ch6/ch6-01.m4a`（MP3 亦可，副檔名與實際格式一致）。
-2. 在 `audio/playlist.json` 把該段的 `"src": ""` 改為 `"src": "ch6/ch6-01.m4a"`（相對於 `audio/`，或填完整 `https://` URL），並把 `status` 改為 `"ready"`。
+1. 把音頻檔放到對應目錄，例如 `audio/ch6/ch6-01.mp3`（MP3 亦可，副檔名與實際格式一致）。
+2. 在 `audio/playlist.json` 把該段的 `"src": ""` 改為 `"src": "ch6/ch6-01.mp3"`（相對於 `audio/`，或填完整 `https://` URL），並把 `status` 改為 `"ready"`。
 3. 重新產生內嵌清單：執行 `python3 audio/extract_segments.py`，或手動把 `playlist.json` 內容貼入 `index.html` 開頭的 `window.FTJ_AUDIO_MANIFEST`。
 4. 提交並推送，等待 GitHub Pages 更新。
 
@@ -83,8 +94,8 @@ audio/
 在分頁或文章標籤上加：
 
 ```html
-<section class="sheet" data-audio-key="ch6" data-audio="audio/ch6/ch6-01.m4a" data-audio-title="第六章">
-<article class="topic-article" data-audio="audio/ch6/ch6-01.m4a" data-audio-title="篇名">
+<section class="sheet" data-audio-key="ch6" data-audio="audio/ch6/ch6-01.mp3" data-audio-title="第六章">
+<article class="topic-article" data-audio="audio/ch6/ch6-01.mp3" data-audio-title="篇名">
 ```
 
 播放器會優先讀取 `data-audio`，其次讀 `AUDIO_MANIFEST`／`playlist.json`。

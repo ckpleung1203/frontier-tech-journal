@@ -43,7 +43,8 @@ def run_edge(text_path, out_mp3, voice, rate):
     cmd = ['python3', '-m', 'edge_tts', '--voice', voice, '--file', text_path,
            '--write-media', out_mp3]
     if rate:
-        cmd += ['--rate', rate]
+        # 必須以 --rate=值 單一 token 傳入，否則負號開頭的值會被 argparse 當成選項
+        cmd += [f'--rate={rate}']
     for attempt in range(3):
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode == 0 and os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1000:
