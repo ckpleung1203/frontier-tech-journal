@@ -2,11 +2,43 @@
 
 本目錄存放有聲書的預製音頻、分段文字與清單。播放器已改為**播放預先製作的音頻檔**，不再使用瀏覽器 Web Speech（`speechSynthesis`），也不會在缺少音頻時 fallback 到普通話／國語或任何 TTS。
 
-## 目前狀態（2026-12-30）
+## 目前狀態（2026-12-31 重新核查）
 
 - 播放器、分段清單、女聲設定與翻頁自動載入均已完成並上線。
-- **尚未包含任何真實音頻檔**：本環境沒有可公開部署、授權明確的廣東話女聲 TTS（無 Azure／Google／OpenAI 等 API key，亦無已授權的本地女聲模型）；可用的短音效生成工具無法保證逐字朗讀長篇、且公開部署授權未經確認，因此沒有編造任何音頻 URL 或放置靜音檔冒充。
-- 未配置音頻的分段，播放器只會顯示「暫無廣東話音頻」，並列出預定檔案路徑。
+- **尚未把任何音頻 commit／部署到公開網站**。已在本機實測各方案，結論見下方「TTS 方案核查」。
+- 未配置音頻的分段，播放器只會顯示「暫無廣東話音頻」，並列出預定檔案路徑；不會 fallback 普通話或 TTS。
+
+## TTS 方案核查（2026-12-31，本機 Python 3.12、無 NVIDIA GPU）
+
+| 方案 | 本機實測結果 | 授權／公開分發 | 結論 |
+| --- | --- | --- | --- |
+| **edge-tts**（`pip install edge-tts`） | 可連線；`zh-HK-HiuMaanNeural`、`zh-HK-HiuGaaiNeural` 均為廣東話女聲，已生成 10–12 秒樣本（`deepen-work/sample-hiuma.mp3`、`sample-hiugaai.mp3`），音質自然、速度快 | 走 Microsoft Edge 瀏覽器的**未公開端點**，非 Azure 付費授權路徑；微軟條款未明確授予自動化抓取與公開網站分發，端點可能變更或封鎖 | 技術上最快，但**授權未確認**；未經你明確接受風險前，不 commit 到公開 GitHub Pages。腳本需加 `--accept-edge-terms` 才會執行 |
+| **Azure AI Speech**（合規首選） | 本機無 key，未實際呼叫；`zh-HK-HiuMaanNeural` 為官方廣東話女聲 | 付費訂閱條款明確授予客戶使用與分發合成音頻的權利（以 Azure 服務條款為準） | 最快的合規量產路徑：設 `AZURE_SPEECH_KEY`／`AZURE_SPEECH_REGION`，用 `generate_tts.py --provider azure` |
+| **Kitten-TTS 2 粵語版**（`jmtl/hk-cantonese-cc0-kitten-tts-2-qat`） | 未下載（約 1.26 GB）；官方 README 稱 CPU 每短句約 27 秒、冷啟動逐行，長篇 22 段在無 GPU 下不實際；且自評「非最自然」、僅一個參考女聲 | 名稱的 CC0 指**訓練資料**；模型本身是 **Stellon Labs Community License**（非 CC0）：非商業免費、年營收／融資低於 100 萬美元可商用但需註冊，分發須附授權與 `Powered by KittenML` 署名；輸出歸使用者所有 | 可離線、授權對個人非商業較友好，但速度與音質不適合本次長篇量產；若要使用需保留署名與授權檔 |
+| **Qwen3-TTS 粵語**（`jmtl/hk-cantonese-cc0-qwen3-tts-0.6B`、`koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview`） | 未下載；屬 0.6B／1.7B 自迴歸 LLM-TTS，無 GPU 時 CPU 生成很慢，需 transformers／GGUF 運行時 | `apache-2.0`（可商用、可分發，需保留版權與授權） | 授權清晰但本機 CPU 無法在合理時間完成 22 段；可作日後有 GPU 時的離線備案 |
+| **VITS 粵語**（`csukuangfj/vits-cantonese-hf-xiaomaiiwn`） | 未下載；sherpa-onnx ONNX 格式 | HuggingFace API 標註 `license=None`，模型卡無授權段落，等同保留所有權 | **不可公開分發**，排除 |
+| **espeak-ng** | 本機未安裝；`sudo apt` 因鏡像 503 無法安裝（`Unable to locate package`） | GPL；且為共振峰機械音、粵語女聲自然度不足 | 即使裝好也不符合「自然女聲」要求，排除 |
+| **Coqui TTS／Piper／sherpa-onnx** | 本機無現成粵語女聲模型；Coqui 多為 CC-BY-NC 且粵語模型稀缺，Piper 無官方粵語女聲，sherpa-onnx 粵語模型以 ASR 為主 | 各模型授權不一，需逐個核對 | 無可直接量產的合規粵語女聲 |
+
+### 一鍵批量生成（確認授權後）
+
+```bash
+# edge-tts：需你明確接受「非微軟授權端點、公開分發風險自擔」
+python3 -m pip install --user edge-tts
+python3 audio/generate_tts.py --provider edge --accept-edge-terms
+
+# 只生成第六章
+python3 audio/generate_tts.py --provider edge --accept-edge-terms --page ch6
+
+# 合規 Azure 路徑（推薦對外公開部署）
+export AZURE_SPEECH_KEY=你的key
+export AZURE_SPEECH_REGION=hk
+python3 audio/generate_tts.py --provider azure --voice zh-HK-HiuMaanNeural
+```
+
+腳本會讀取 `audio/text/*.txt`，把每段輸出為 `audio/<page>/<key>.mp3`，更新 `playlist.json` 的 `src`／`status:"ready"`／`voice`，重寫 `manifest-embedded.js`，並把內嵌清單同步回 `index.html`。確認音頻與頁面後再 `git commit/push`。
+
+> 若你選擇 edge-tts 但不希望公開分發，可只在本機或私人範圍使用；對外公開 GitHub Pages 前，建議改用 Azure 或其他已授權服務。
 
 ## 硬性設定
 
