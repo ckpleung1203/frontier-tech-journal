@@ -1,0 +1,5 @@
+Sivers 獲 580 萬美元 InP 雷射訂單，供 800G／1.6T AI 數據中心光模組
+
+圖片來源：Converge Digest；Sivers 產品示意圖
+Converge Digest 報道，WT Microelectronics 向 Sivers Semiconductors 下達 580 萬美元初始訂單，採購磷化銦（InP）雷射，用於 AI 數據中心的 800Gbps 及 1.6Tbps 可插拔光收發模組。訂單涵蓋 100mW 連續波分佈反饋（DFB）雷射，Sivers 以裸晶或附基板形式供貨。雙方 11 月 11 日簽署全球分銷協議；Sivers 稱 WT 正與多個潛在客戶合作，預期 2027 年進行認證及量產，但未披露模組廠或終端客戶身份。
+2026-12-23 · 來源：Converge Digest

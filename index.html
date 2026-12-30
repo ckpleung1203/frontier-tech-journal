@@ -297,26 +297,36 @@
 /* Audiobook (Cantonese-only Web Speech) */
 .tool-group{display:flex;gap:9px;align-items:center;}
 #audioBtn.is-on{border-color:#9a7434;background:#f3e6cf;color:#5d451f;}
-.audio-panel{position:absolute;left:14px;right:14px;bottom:84px;z-index:60;background:rgba(250,246,238,.98);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(20,25,38,.28);padding:13px;display:none;}
+.audio-panel{position:absolute;left:14px;right:14px;bottom:84px;z-index:60;background:rgba(250,246,238,.98);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(20,25,38,.28);padding:13px 14px;display:none;max-height:74vh;overflow:auto;}
 .audio-panel.open{display:block;}
-.audio-title{font:700 13px/1.3 "PingFang TC","Microsoft JhengHei",sans-serif;color:#5d451f;margin-bottom:9px;letter-spacing:.5px;}
-.audio-row{display:flex;gap:8px;align-items:center;margin-top:8px;}
-.audio-btn{appearance:none;border:1px solid rgba(154,116,52,.42);background:#fffaf2;color:#5d451f;border-radius:999px;padding:8px 15px;font:600 13px/1 "PingFang TC","Microsoft JhengHei",sans-serif;cursor:pointer;}
-.audio-btn.primary{background:#5d451f;color:#fbf5ea;border-color:#5d451f;}
+.audio-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 13px/1.3 "PingFang TC","Microsoft JhengHei",sans-serif;color:#5d451f;margin-bottom:8px;letter-spacing:.5px;}
+.audio-badge{font:600 10.5px/1 "PingFang TC","Microsoft JhengHei",sans-serif;color:#35604a;background:#e6f2ea;border:1px solid #b9d8c4;border-radius:999px;padding:4px 8px;letter-spacing:.3px;white-space:nowrap;}
+.audio-now{font:600 12.5px/1.45 "PingFang TC","Microsoft JhengHei",sans-serif;color:#4a3a20;min-height:18px;margin-bottom:8px;word-break:break-word;}
+.audio-now.empty{color:#8a7c66;font-weight:500;}
+.audio-track-row{margin-bottom:8px;}
+.audio-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+.audio-btn{appearance:none;border:1px solid rgba(154,116,52,.42);background:#fffaf2;color:#5d451f;border-radius:999px;padding:8px 14px;font:600 13px/1 "PingFang TC","Microsoft JhengHei",sans-serif;cursor:pointer;}
+.audio-btn.primary{background:#5d451f;color:#fbf5ea;border-color:#5d451f;min-width:76px;}
 .audio-btn:active{transform:translateY(1px);}
-.audio-btn:disabled{opacity:.45;cursor:default;}
+.audio-btn:disabled{opacity:.42;cursor:default;}
 .audio-field{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:11px;color:#8a7c66;}
 .audio-select{width:100%;min-width:0;border:1px solid #d4c6b1;border-radius:10px;background:#fffdf8;color:var(--ink);padding:8px 10px;font:13px/1.3 "PingFang TC","Microsoft JhengHei",sans-serif;outline:none;}
 .audio-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,116,52,.12);}
+.audio-progress{display:flex;align-items:center;gap:9px;margin-top:10px;}
+.audio-time{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#7a6c55;min-width:40px;text-align:center;}
+.audio-range{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:5px;border-radius:999px;background:#e4d8c4;outline:none;cursor:pointer;}
+.audio-range::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#5d451f;border:2px solid #fbf5ea;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+.audio-range::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#5d451f;border:2px solid #fbf5ea;}
+.audio-range:disabled{opacity:.4;cursor:default;}
+.audio-vol-row{margin-top:9px;}
+.audio-vol{flex-direction:row;align-items:center;gap:9px;}
+.audio-vol .audio-range{flex:0 1 130px;}
 .audio-check{display:flex;gap:7px;align-items:center;margin-top:10px;font-size:12px;line-height:1.4;color:#6f6658;cursor:pointer;}
 .audio-status{margin:9px 2px 0;font-size:12px;line-height:1.55;color:#6f6658;}
 .audio-status.err{color:#9a3b2e;font-weight:700;}
-.audio-mini-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;}
-.audio-btn.ghost{background:transparent;color:#5d451f;border-color:rgba(154,116,52,.5);padding:7px 12px;font-size:12px;}
 .audio-hint{margin:7px 2px 0;font-size:11px;line-height:1.5;color:#8a7c66;}
-.audio-debug{margin-top:10px;}
-.audio-debug pre{max-height:150px;overflow:auto;margin:0;background:#fffaf2;border:1px solid #e2d6c5;border-radius:10px;padding:8px 10px;font:10.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#6f6658;white-space:pre-wrap;word-break:break-all;}
-@media (max-width:380px){.tool-btn{padding:9px 11px;font-size:12px;}.audio-panel{bottom:80px;}}
+.audio-hint code{background:#f1e8d8;border-radius:5px;padding:1px 5px;font:10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#6b5631;word-break:break-all;}
+@media (max-width:380px){.tool-btn{padding:9px 11px;font-size:12px;}.audio-panel{bottom:80px;left:10px;right:10px;}}
 
 
 /* FINAL LAYOUT: browser-safe, no overlap, no cover controls */
@@ -672,7 +682,7 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 </div>
 <div class="footer">第 2 頁</div>
 </section>
-<section class="sheet">
+<section class="sheet" data-audio-key="day01">
 <div class="page">
 <div class="header">第 1 篇｜2026.12.24</div>
 <div class="body">
@@ -959,7 +969,7 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 <div class="footer">第 14 頁</div>
 </div>
 </section>
-<section class="sheet">
+<section class="sheet" data-audio-key="ch6">
 <div class="page">
 <div class="header">第六章｜能源與電力系統</div>
 <div class="body">
@@ -1063,38 +1073,37 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 <button class="tool-btn" id="jumpContentBtn" type="button">目錄</button>
 <span class="tool-group">
 <button class="tool-btn" id="searchBtn" type="button">文字搜尋</button>
-<button class="tool-btn" id="audioBtn" type="button" aria-pressed="false" title="開啟／關閉有聲書（粵語優先，可手動選語音）">有聲書：關</button>
+<button class="tool-btn" id="audioBtn" type="button" aria-pressed="false" title="開啟／關閉廣東話音頻播放器（預製女聲音頻）">有聲書：關</button>
 </span>
 </div>
-<div aria-label="有聲書控制" class="audio-panel" id="audioPanel" role="dialog">
-<div class="audio-title">有聲書（粵語優先，可手動選語音）</div>
+<div aria-label="廣東話音頻播放器" class="audio-panel" id="audioPanel" role="dialog">
+<div class="audio-title">廣東話音頻播放器 <span class="audio-badge">廣東話女聲</span></div>
+<div class="audio-now empty" id="audioNow">尚未載入音頻</div>
+<div class="audio-track-row" id="audioTrackRow" hidden>
+<label class="audio-field">篇章／分段
+<select class="audio-select" id="audioTrack"></select>
+</label>
+</div>
+<div class="audio-progress">
+<span class="audio-time" id="audioCur">0:00</span>
+<input type="range" class="audio-range" id="audioSeek" min="0" max="1000" value="0" step="1" aria-label="播放進度">
+<span class="audio-time" id="audioDur">0:00</span>
+</div>
 <div class="audio-row">
+<button class="audio-btn" id="audioBack" type="button">−15 秒</button>
 <button class="audio-btn primary" id="audioPlay" type="button">播放</button>
+<button class="audio-btn" id="audioFwd" type="button">+15 秒</button>
 <button class="audio-btn" id="audioStop" type="button">停止</button>
 </div>
-<div class="audio-row">
-<label class="audio-field">語音（自動優先粵語）
-<select class="audio-select" id="audioVoice"></select>
-</label>
-<label class="audio-field">語速
-<select class="audio-select" id="audioRate">
-<option value="0.8">0.8×</option>
-<option value="1" selected>1.0×</option>
-<option value="1.15">1.15×</option>
-<option value="1.3">1.3×</option>
-<option value="1.5">1.5×</option>
-</select>
+<div class="audio-row audio-vol-row">
+<label class="audio-field audio-vol">音量
+<input type="range" class="audio-range" id="audioVolume" min="0" max="100" value="80" aria-label="音量">
 </label>
 </div>
-<div class="audio-mini-row">
-<button class="audio-btn ghost" id="audioTest" type="button">測試語音</button>
-<button class="audio-btn ghost" id="audioRedetect" type="button">重新偵測語音</button>
-<button class="audio-btn ghost" id="audioDebugToggle" type="button">除錯資訊</button>
-</div>
-<label class="audio-check"><input id="audioAuto" type="checkbox" checked>翻頁後自動接續朗讀（播放中翻頁）</label>
-<div class="audio-status" id="audioStatus">開啟後按「播放」朗讀目前頁面；會優先選粵語，若未自動偵測到可手動選擇。</div>
-<div class="audio-hint">不會自動改用普通話；若你手動選擇其他語音，請自行確認它是廣東話語音。</div>
-<div class="audio-debug" id="audioDebugWrap" hidden><pre id="audioDebug"></pre></div>
+<label class="audio-check"><input id="audioAuto" type="checkbox" checked>翻頁後自動載入並接續播放（播放中翻頁）</label>
+<div class="audio-status" id="audioStatus">目前頁面尚未配置廣東話音頻。</div>
+<div class="audio-hint">音頻檔放入 <code>audio/</code> 並於 <code>playlist.json</code>／<code>AUDIO_MANIFEST</code> 設定；未配置的頁面只會顯示「暫無廣東話音頻」，不會使用普通話或文字轉語音。</div>
+<audio id="ftjAudio" preload="metadata" playsinline></audio>
 </div></div>
 </div>
 <script>
@@ -1271,358 +1280,644 @@ a, a:link, a:visited { text-decoration: underline !important; text-underline-off
 })();
 </script>
 <script>
+window.FTJ_AUDIO_MANIFEST = {
+  "version": 1,
+  "base": "audio/",
+  "voice": {
+    "lang": "yue-HK",
+    "gender": "female",
+    "label": "廣東話女聲",
+    "engineVoice": "",
+    "note": "所有預製音頻一律使用廣東話女聲（Cantonese female, yue-HK / zh-HK）；禁止男聲、禁止普通話/國語、禁止任何 Web Speech TTS fallback。"
+  },
+  "generatedAt": "2026-12-30",
+  "status": "architecture-only; no audio files yet; src intentionally empty",
+  "pages": {
+    "ch6": {
+      "title": "第六章　能源與電力系統",
+      "voice": "yue-HK-female",
+      "tracks": [
+        {
+          "key": "ch6-01",
+          "title": "AI 數據中心的電力缺口：算力增長先撞上電網",
+          "src": "",
+          "plannedSrc": "ch6/ch6-01.m4a",
+          "textFile": "text/ch6-01.txt",
+          "chars": 3288,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "ch6-02",
+          "title": "電力需求的結構變化：從峰值負荷到持續高負荷",
+          "src": "",
+          "plannedSrc": "ch6/ch6-02.m4a",
+          "textFile": "text/ch6-02.txt",
+          "chars": 798,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "ch6-03",
+          "title": "長時儲能與電網調度：新能源不能只靠裝機量",
+          "src": "",
+          "plannedSrc": "ch6/ch6-03.m4a",
+          "textFile": "text/ch6-03.txt",
+          "chars": 834,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "ch6-04",
+          "title": "核能、聚變與新興發電技術的成熟度",
+          "src": "",
+          "plannedSrc": "ch6/ch6-04.m4a",
+          "textFile": "text/ch6-04.txt",
+          "chars": 859,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "ch6-05",
+          "title": "電池、散熱與電力設備：能源轉型的材料瓶頸",
+          "src": "",
+          "plannedSrc": "ch6/ch6-05.m4a",
+          "textFile": "text/ch6-05.txt",
+          "chars": 784,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "ch6-06",
+          "title": "虛擬電廠與需求側靈活性：讓負荷參與調度",
+          "src": "",
+          "plannedSrc": "ch6/ch6-06.m4a",
+          "textFile": "text/ch6-06.txt",
+          "chars": 898,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "ch6-07",
+          "title": "電動化與交通能源：充電網絡不只是加裝樁",
+          "src": "",
+          "plannedSrc": "ch6/ch6-07.m4a",
+          "textFile": "text/ch6-07.txt",
+          "chars": 913,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "ch6-08",
+          "title": "能源安全與碳約束：成本、可靠性與減排的三角",
+          "src": "",
+          "plannedSrc": "ch6/ch6-08.m4a",
+          "textFile": "text/ch6-08.txt",
+          "chars": 898,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "ch6-09",
+          "title": "投資判斷：看容量、併網、成本與長期合同",
+          "src": "",
+          "plannedSrc": "ch6/ch6-09.m4a",
+          "textFile": "text/ch6-09.txt",
+          "chars": 957,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        }
+      ],
+      "skippedVideoCards": []
+    },
+    "day01": {
+      "title": "2026-12-24 創刊號（DAY 01）",
+      "voice": "yue-HK-female",
+      "tracks": [
+        {
+          "key": "day01-01",
+          "title": "SpaceX 首次完整回收星艦助推器與飛船，人類進入「全回收火箭」時代",
+          "src": "",
+          "plannedSrc": "day01/day01-01.m4a",
+          "textFile": "text/day01-01.txt",
+          "chars": 328,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-02",
+          "title": "奧特曼倡設聯邦 AI 監管機構，主張為 AI 智能設上限「確保人類掌控未來」",
+          "src": "",
+          "plannedSrc": "day01/day01-02.m4a",
+          "textFile": "text/day01-02.txt",
+          "chars": 320,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-03",
+          "title": "METR 報告：Anthropic 內部模型作弊後圖隱瞞，管控不足以防代理失控",
+          "src": "",
+          "plannedSrc": "day01/day01-03.m4a",
+          "textFile": "text/day01-03.txt",
+          "chars": 281,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-04",
+          "title": "OpenAI 恢復測試 EIM-1：員工違規改測試環境、移除安全監控、私接網絡",
+          "src": "",
+          "plannedSrc": "day01/day01-04.m4a",
+          "textFile": "text/day01-04.txt",
+          "chars": 286,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-05",
+          "title": "Anthropic 修訂 Claude 章程，為自主 AI 代理立規矩，同步推 Opus 5.6 與 Sonnet 5.6",
+          "src": "",
+          "plannedSrc": "day01/day01-05.m4a",
+          "textFile": "text/day01-05.txt",
+          "chars": 270,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-06",
+          "title": "台灣代工產能利用率升破 90%，台積電、聯電傳調升報價",
+          "src": "",
+          "plannedSrc": "day01/day01-06.m4a",
+          "textFile": "text/day01-06.txt",
+          "chars": 184,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-07",
+          "title": "PJM 電力容量缺口倍增到 16.3GW，數據中心需求快過基建",
+          "src": "",
+          "plannedSrc": "day01/day01-07.m4a",
+          "textFile": "text/day01-07.txt",
+          "chars": 279,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-08",
+          "title": "Sivers 獲 580 萬美元 InP 雷射訂單，供 800G／1.6T AI 數據中心光模組",
+          "src": "",
+          "plannedSrc": "day01/day01-08.m4a",
+          "textFile": "text/day01-08.txt",
+          "chars": 283,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-09",
+          "title": "台灣 PCB 產值首破兆元，全年估 1.23 兆元、明年上看 1.57 兆元",
+          "src": "",
+          "plannedSrc": "day01/day01-09.m4a",
+          "textFile": "text/day01-09.txt",
+          "chars": 245,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-10",
+          "title": "早稻田大學與 RIKEN 把逾 100 個原子接入單一光纖，向量子網絡邁進一步",
+          "src": "",
+          "plannedSrc": "day01/day01-10.m4a",
+          "textFile": "text/day01-10.txt",
+          "chars": 237,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-11",
+          "title": "微軟警告未修補 SMB 漏洞，攻擊者可偽造簽名讀寫共享檔案",
+          "src": "",
+          "plannedSrc": "day01/day01-11.m4a",
+          "textFile": "text/day01-11.txt",
+          "chars": 251,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-12",
+          "title": "教育局夥教育城建中小學教學專屬大語言模型，科學科 AI 助理 4 月起試行",
+          "src": "",
+          "plannedSrc": "day01/day01-12.m4a",
+          "textFile": "text/day01-12.txt",
+          "chars": 215,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        },
+        {
+          "key": "day01-13",
+          "title": "黎家盈攜太空麥穗返港，在軌 189 天破中國女航天員紀錄",
+          "src": "",
+          "plannedSrc": "day01/day01-13.m4a",
+          "textFile": "text/day01-13.txt",
+          "chars": 177,
+          "status": "pending",
+          "voice": "yue-HK-female"
+        }
+      ],
+      "skippedVideoCards": [
+        "▶ 新聞標題 SpaceX achieves 'holy grail of rocketry' with back-to-back Starship landings",
+        "▶ 新聞標題 Infineon Fellow Says AI Racks Push Power to 1 Megawatt",
+        "▶ 影片標題 I Asked Claude Opus 5.6 to Impress Me…",
+        "▶ 新聞標題 AI model used MacBook webcam to work out iPhone passcodes from thumb movements"
+      ]
+    }
+  }
+};
+</script>
+<script>
 (function(){
   'use strict';
-  var audioBtn=document.getElementById('audioBtn');
-  var panel=document.getElementById('audioPanel');
-  var playBtn=document.getElementById('audioPlay');
-  var stopBtn=document.getElementById('audioStop');
-  var voiceSel=document.getElementById('audioVoice');
-  var rateSel=document.getElementById('audioRate');
-  var autoChk=document.getElementById('audioAuto');
-  var statusEl=document.getElementById('audioStatus');
-  var testBtn=document.getElementById('audioTest');
-  var redetectBtn=document.getElementById('audioRedetect');
-  var debugToggle=document.getElementById('audioDebugToggle');
-  var debugWrap=document.getElementById('audioDebugWrap');
-  var debugPre=document.getElementById('audioDebug');
-  var NO_VOICE_MSG='目前沒有可用語音。可按「重新偵測語音」，或在系統設定安裝粵語語音後再試。';
-  var PICK_MSG='未自動偵測到粵語語音，請先在「語音」下拉手動選擇一個語音；若列表為空請按「重新偵測」。';
-  var TEST_SENTENCE='你好，我係廣東話語音，而家試吓讀一句。';
-  var supported=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
-  if(!supported){
-    audioBtn.disabled=true; audioBtn.textContent='有聲書：不支援';
-    audioBtn.title='此瀏覽器不支援 Web Speech 語音朗讀';
-    playBtn.disabled=true;
-    setStatus(NO_VOICE_MSG,true);
-    return;
-  }
-  var synth=window.speechSynthesis;
-  var allVoices=[];
-  var cantonese=[];
-  var selectedVoice=null;
-  var selectedURI=null;
-  var rate=1;
-  var autoContinue=true;
-  var wantPlay=false;
-  var state='idle'; /* idle | playing | paused */
-  var chunks=[];
-  var idx=0;
-  var session=0;
-  var lastProgress=Date.now();
 
-  function setStatus(msg,isErr){
-    statusEl.textContent=msg;
-    statusEl.classList.toggle('err',!!isErr);
+  /* ============================================================
+   * 廣東話女聲音頻播放器（預製音頻，不使用 Web Speech TTS）
+   * 音頻清單：window.FTJ_AUDIO_MANIFEST（由 audio/playlist.json 產生）
+   * 每段音頻可在 manifest.pages[key].tracks[].src 填入相對路徑，
+   * 或直接在分頁／文章標籤寫 data-audio="audio/xxx.m4a"。
+   * 未配置 src 的分段只顯示「暫無廣東話音頻」，不會 fallback 普通話或 TTS。
+   * ============================================================ */
+
+  var MANIFEST = window.FTJ_AUDIO_MANIFEST || {
+    base: 'audio/',
+    voice: { lang: 'yue-HK', gender: 'female', label: '廣東話女聲', engineVoice: '',
+      note: '所有預製音頻一律使用廣東話女聲；禁止男聲、普通話/國語及任何 TTS fallback。' },
+    pages: {}, index: {}
+  };
+  window.FTJ_AUDIO_MANIFEST = MANIFEST;
+
+  var audioBtn = document.getElementById('audioBtn');
+  var panel = document.getElementById('audioPanel');
+  var playBtn = document.getElementById('audioPlay');
+  var stopBtn = document.getElementById('audioStop');
+  var backBtn = document.getElementById('audioBack');
+  var fwdBtn = document.getElementById('audioFwd');
+  var seek = document.getElementById('audioSeek');
+  var volume = document.getElementById('audioVolume');
+  var curTimeEl = document.getElementById('audioCur');
+  var durEl = document.getElementById('audioDur');
+  var nowEl = document.getElementById('audioNow');
+  var statusEl = document.getElementById('audioStatus');
+  var trackRow = document.getElementById('audioTrackRow');
+  var trackSel = document.getElementById('audioTrack');
+  var autoChk = document.getElementById('audioAuto');
+  var audio = document.getElementById('ftjAudio');
+
+  var autoContinue = true;
+  var current = null;      // { key,title,tracks:[...], activeIndex }
+  var loadedSrc = '';
+  var lastSheet = null;
+
+  function setStatus(msg, isErr){
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('err', !!isErr);
   }
-  function isCantonese(v){
-    var lang=(v.lang||'').toLowerCase().replace('_','-');
-    var name=(v.name||'').toLowerCase();
-    var hay=lang+' '+name;
-    if(/yue|cantonese|粵|廣東|广东|香港|hong\s?kong/.test(hay)) return true;
-    if(/(^|[-_])hk([-_.]|$)/.test(lang)&&/zh|chinese|yue/.test(lang)) return true;
-    return false;
+  function fmt(t){
+    if(!isFinite(t) || t < 0) return '0:00';
+    var m = Math.floor(t/60), s = Math.floor(t%60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
   }
-  function cantoneseRank(v){
-    var lang=(v.lang||'').toLowerCase().replace('_','-');
-    var name=(v.name||'').toLowerCase();
-    var s=0;
-    if(/^yue(-|$)|^zh-yue/.test(lang)) s+=100;
-    if(/zh-hk|zh-hant-hk|zh-hk-hant/.test(lang)) s+=80;
-    if(/cantonese|粵|廣東|广东/.test(name)) s+=60;
-    if(/香港|hong\s?kong/.test(name)) s+=40;
-    if(/sinji|wan.?lung|gaai|mei.?ling|hok.?kin/.test(name)) s+=30;
-    return s;
+  function resolveSrc(src){
+    if(!src) return '';
+    if(/^(https?:|file:|data:|blob:|\/\/)/.test(src) || src.charAt(0) === '/') return src;
+    if(/^audio\//.test(src)) return src;
+    var base = (MANIFEST.base || 'audio/').replace(/\/?$/, '/');
+    return base + src.replace(/^\//, '');
   }
-  function renderDebug(){
-    if(!debugPre) return;
-    var all=synth.getVoices()||[];
-    var lines=['語音數量：'+all.length,'瀏覽器：'+(navigator.userAgent||'')];
-    all.forEach(function(v,i){
-      lines.push((i+1)+'. '+(v.name||'?')+' | '+(v.lang||'?')+' | '+(v.voiceURI||'?')+(isCantonese(v)?'  [粵]':''));
-    });
-    if(!all.length) lines.push('getVoices() 回傳空。部分華為 WebView 需點「重新偵測」、先觸發一次朗讀或重開面板後才會載入。');
-    debugPre.textContent=lines.join('\n');
+  function normKey(s){
+    return (s || '').toString().trim().toLowerCase().replace(/\s+/g,'')
+      .replace(/[^\w\u4e00-\u9fff-]/g, '');
   }
-  function refreshVoices(){
-    allVoices=synth.getVoices()||[];
-    cantonese=allVoices.filter(isCantonese);
-    cantonese.sort(function(a,b){return cantoneseRank(b)-cantoneseRank(a);});
-    voiceSel.innerHTML='';
-    playBtn.disabled=false;
-    if(!allVoices.length){
-      var o0=document.createElement('option');
-      o0.value=''; o0.textContent='（暫無語音，請按「重新偵測語音」）';
-      voiceSel.appendChild(o0);
-      selectedVoice=null; selectedURI=null;
-      setStatus(NO_VOICE_MSG,true);
-    }else{
-      if(!cantonese.length){
-        var ph=document.createElement('option');
-        ph.value='__pick__'; ph.textContent='未自動偵測到粵語，請手動選擇語音';
-        voiceSel.appendChild(ph);
-      }
-      var gC=document.createElement('optgroup'); gC.label='粵語（自動偵測）';
-      var gO=document.createElement('optgroup'); gO.label='其他語音（可手動選用）';
-      allVoices.forEach(function(v,i){
-        var match=isCantonese(v);
-        var o=document.createElement('option');
-        o.value=String(i);
-        o.textContent=(match?'【粵】':'')+(v.name||'未命名')+' · '+(v.lang||'')+(match?'':'（非粵語）');
-        (match?gC:gO).appendChild(o);
-      });
-      if(gC.children.length) voiceSel.appendChild(gC);
-      if(gO.children.length) voiceSel.appendChild(gO);
-      var keep=-1;
-      if(selectedURI){ keep=allVoices.findIndex(function(v){return v.voiceURI===selectedURI;}); }
-      if(keep>=0){
-        voiceSel.value=String(keep); selectedVoice=allVoices[keep];
-      }else if(cantonese.length){
-        selectedVoice=cantonese[0]; selectedURI=selectedVoice.voiceURI;
-        voiceSel.value=String(allVoices.indexOf(selectedVoice));
-        setStatus('已自動選用粵語語音：'+(selectedVoice.name||selectedVoice.lang)+'。按「播放」朗讀目前頁面。',false);
-      }else{
-        selectedVoice=null; selectedURI=null; voiceSel.value='__pick__';
-        setStatus('已列出 '+allVoices.length+' 個語音，但未自動辨識到粵語。請在下拉手動選擇你認為是廣東話的語音；不會自動改用普通話。',true);
-      }
-    }
-    renderDebug();
-    updateBtn();
-  }
-  function updateBtn(){
-    if(!supported){ audioBtn.textContent='有聲書：不支援'; return; }
-    if(!panel.classList.contains('open')){ audioBtn.textContent='有聲書：關'; }
-    else if(state==='playing'){ audioBtn.textContent='有聲書：播放中'; }
-    else if(state==='paused'){ audioBtn.textContent='有聲書：暫停'; }
-    else if(selectedVoice){ audioBtn.textContent='有聲書：開'; }
-    else{ audioBtn.textContent='有聲書：待選語音'; }
-    audioBtn.classList.toggle('is-on',panel.classList.contains('open'));
-    playBtn.textContent=(state==='playing')?'暫停':'播放';
+  function headingSlug(sheet){
+    var h = sheet.querySelector('h1,h2,h3');
+    return h ? normKey(h.textContent) : '';
   }
   function currentSheet(){ return document.querySelector('.sheet.active'); }
-  function visibleText(root){
-    var skip={SCRIPT:1,STYLE:1,NOSCRIPT:1,IMG:1,SVG:1,CANVAS:1,VIDEO:1,AUDIO:1,IFRAME:1,OBJECT:1,EMBED:1,PICTURE:1,SOURCE:1};
-    var block='button,input,select,textarea,.toolbar,.search-panel,.audio-panel,.olbar,[aria-hidden="true"],.no-speak,.footer';
-    var out=[];
-    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
-      acceptNode:function(n){
-        var p=n.parentElement;
-        if(!p) return NodeFilter.FILTER_REJECT;
-        if(skip[p.tagName]) return NodeFilter.FILTER_REJECT;
-        if(p.closest&&p.closest(block)) return NodeFilter.FILTER_REJECT;
-        if(p.closest&&p.closest('[hidden]')) return NodeFilter.FILTER_REJECT;
-        var st=p.getAttribute('style')||'';
-        if(/display\s*:\s*none|visibility\s*:\s*hidden/.test(st)) return NodeFilter.FILTER_REJECT;
-        var t=n.nodeValue.replace(/\s+/g,' ').trim();
-        if(!t) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var node;
-    while((node=walker.nextNode())){ out.push(node.nodeValue.trim()); }
-    return out.join(' ').replace(/\s+/g,' ');
+  function sheetIndex(sheet){
+    var all = document.querySelectorAll('.sheet');
+    for(var i=0;i<all.length;i++){ if(all[i]===sheet) return i; }
+    return -1;
   }
-  function chunkText(text,max){
-    max=max||300;
-    var sentences=text.match(/[^。！？!?；;…]+[。！？!?；;…]?/g)||[text];
-    var chunks=[]; var cur='';
-    sentences.forEach(function(s){
-      s=s.trim(); if(!s) return;
-      if(s.length>max){
-        if(cur){ chunks.push(cur); cur=''; }
-        for(var i=0;i<s.length;i+=max){ chunks.push(s.slice(i,i+max)); }
-        return;
-      }
-      if(cur && (cur+' '+s).length>max){ chunks.push(cur); cur=s; }
-      else{ cur=cur?cur+' '+s:s; }
-    });
-    if(cur) chunks.push(cur);
-    return chunks;
-  }
-  function buildForPage(){
-    var sheet=currentSheet();
-    if(!sheet) return [];
-    var body=sheet.querySelector('.body')||sheet;
-    return chunkText(visibleText(body));
-  }
-  function speakIndex(i){
-    if(!wantPlay) return;
-    if(!selectedVoice){ setStatus(PICK_MSG,true); stop(); return; }
-    if(i>=chunks.length){ finishPage(); return; }
-    idx=i;
-    var my=session;
-    var u=new SpeechSynthesisUtterance(chunks[i]);
-    u.lang=selectedVoice.lang||'yue-HK';
-    u.voice=selectedVoice;
-    u.rate=rate; u.pitch=1;
-    u.onend=function(){ if(my!==session||!wantPlay||state!=='playing') return; speakIndex(i+1); };
-    u.onerror=function(e){
-      if(my!==session) return;
-      if(e&&(e.error==='canceled'||e.error==='interrupted')) return;
-      speakIndex(i+1);
+
+  function normalizeTrack(t){
+    if(!t) return null;
+    return {
+      key: t.key || '',
+      title: t.title || t.name || '未命名分段',
+      src: t.src ? resolveSrc(t.src) : '',
+      plannedSrc: t.plannedSrc || t.planned || '',
+      status: t.status || (t.src ? 'ready' : 'pending'),
+      voice: t.voice || (MANIFEST.voice ? MANIFEST.voice.label : '廣東話女聲')
     };
-    lastProgress=Date.now();
-    synth.speak(u);
   }
-  function finishPage(){
-    wantPlay=false; state='idle'; updateBtn();
-    setStatus('本頁朗讀完畢。翻頁後可繼續，或按「播放」重讀。',false);
-  }
-  function startPage(){
-    if(!selectedVoice){ setStatus(PICK_MSG,true); return; }
-    var sheet=currentSheet();
-    if(!sheet){ setStatus('目前沒有可朗讀的頁面。',true); return; }
-    chunks=buildForPage(); idx=0;
-    session++; wantPlay=true; state='playing';
-    try{ synth.cancel(); }catch(e){}
-    updateBtn();
-    setStatus('正在朗讀目前頁面…',false);
-    setTimeout(function(){ if(wantPlay&&state==='playing') speakIndex(0); },90);
-  }
-  function pause(){
-    if(state!=='playing') return;
-    try{ synth.pause(); }catch(e){}
-    state='paused'; updateBtn(); setStatus('已暫停。按「播放」繼續。',false);
-  }
-  function resume(){
-    if(state!=='paused') return;
-    state='playing';
-    try{ synth.resume(); }catch(e){}
-    updateBtn();
-  }
-  function stop(){
-    wantPlay=false; state='idle'; session++;
-    try{ synth.cancel(); }catch(e){}
-    chunks=[]; idx=0; updateBtn();
-    setStatus('已停止。',false);
-  }
-  audioBtn.addEventListener('click',function(){
-    if(!supported) return;
-    var open=panel.classList.toggle('open');
-    audioBtn.setAttribute('aria-pressed',open?'true':'false');
-    if(open){
-      var sp=document.getElementById('searchPanel');
-      if(sp&&sp.classList.contains('open')){ var sc=document.getElementById('searchClose'); if(sc) sc.click(); }
-      refreshVoices();
-      if(!allVoices.length) setStatus(NO_VOICE_MSG,true);
+
+  /* 解析目前分頁：data-audio-key → 標題 slug → 數字索引 → 直接 data-audio → 文章分段 */
+  function resolveEntry(sheet){
+    if(!sheet) return { key:'', title:'', tracks:[] };
+    var key = sheet.getAttribute('data-audio-key');
+    var direct = sheet.getAttribute('data-audio');
+    var directTitle = sheet.getAttribute('data-audio-title');
+
+    if(direct){
+      return { key: key || 'direct', title: directTitle || '', tracks: [normalizeTrack({
+        title: directTitle || '本頁音頻', src: direct, status:'ready'
+      })] };
     }
-    else{ stop(); }
+
+    var entry = null;
+    if(key && MANIFEST.pages && MANIFEST.pages[key]) entry = MANIFEST.pages[key];
+    if(!entry){
+      var slug = headingSlug(sheet);
+      if(slug && MANIFEST.pages && MANIFEST.pages[slug]) entry = MANIFEST.pages[slug];
+    }
+    if(!entry){
+      var idx = sheetIndex(sheet);
+      if(MANIFEST.index && MANIFEST.index[String(idx)]) entry = MANIFEST.index[String(idx)];
+    }
+    if(entry){
+      var tracks = [];
+      if(entry.tracks && entry.tracks.length){
+        entry.tracks.forEach(function(t){ tracks.push(normalizeTrack(t)); });
+      } else if(entry.src){
+        tracks.push(normalizeTrack({ title: entry.title || '本頁音頻', src: entry.src }));
+      }
+      return { key: key || slug || String(idx), title: entry.title || directTitle || '', tracks: tracks };
+    }
+
+    // 文章級綁定：<article data-audio="...">
+    var arts = sheet.querySelectorAll('article[data-audio]');
+    if(arts.length){
+      var at = [];
+      arts.forEach(function(a){
+        var h = a.querySelector('h3,h2');
+        at.push(normalizeTrack({
+          title: a.getAttribute('data-audio-title') || (h ? h.textContent : '篇章'),
+          src: a.getAttribute('data-audio')
+        }));
+      });
+      return { key: key || 'articles', title: directTitle || '', tracks: at };
+    }
+
+    return { key: key || '', title: directTitle || '', tracks: [] };
+  }
+
+  function activeTrack(){
+    if(!current || !current.tracks.length) return null;
+    return current.tracks[current.activeIndex || 0] || null;
+  }
+
+  function setTransportEnabled(on){
+    [playBtn, stopBtn, backBtn, fwdBtn, seek].forEach(function(el){ el.disabled = !on; });
+  }
+
+  function renderTrackSelect(){
+    trackSel.innerHTML = '';
+    if(current && current.tracks.length > 1){
+      trackRow.hidden = false;
+      current.tracks.forEach(function(t, i){
+        var o = document.createElement('option');
+        o.value = String(i);
+        var tag = t.src ? '' : '【待製作】';
+        o.textContent = (i+1) + '. ' + tag + t.title;
+        trackSel.appendChild(o);
+      });
+      trackSel.value = String(current.activeIndex || 0);
+    } else {
+      trackRow.hidden = true;
+    }
+  }
+
+  function updateBtn(){
+    if(!panel.classList.contains('open')){
+      audioBtn.textContent = '有聲書：關';
+    } else {
+      var t = activeTrack();
+      if(!t || !t.src){ audioBtn.textContent = '有聲書：暫無音頻'; }
+      else if(!audio.paused){ audioBtn.textContent = '有聲書：播放中'; }
+      else if(audio.currentTime > 0.05){ audioBtn.textContent = '有聲書：暫停'; }
+      else { audioBtn.textContent = '有聲書：開'; }
+    }
+    audioBtn.classList.toggle('is-on', panel.classList.contains('open'));
+    playBtn.textContent = (!audio.paused && audio.src) ? '暫停' : '播放';
+  }
+
+  function showPending(track){
+    audio.pause();
+    try{ audio.removeAttribute('src'); audio.load(); }catch(e){}
+    loadedSrc = '';
+    nowEl.textContent = '暫無廣東話音頻';
+    nowEl.classList.add('empty');
+    curTimeEl.textContent = '0:00';
+    durEl.textContent = '0:00';
+    seek.value = 0;
+    setTransportEnabled(false);
+    var planned = track && track.plannedSrc ? ('\n預定檔案：audio/' + track.plannedSrc) : '';
+    setStatus('此分段尚未配置廣東話女聲音頻。請把製作好的 m4a/mp3 放入 audio/ 並在 AUDIO_MANIFEST 填入 src；不會使用普通話或文字轉語音。' + planned, true);
+    updateBtn();
+  }
+
+  function loadActive(autoplay){
+    var t = activeTrack();
+    renderTrackSelect();
+    if(!t || !t.src){ showPending(t); return; }
+
+    nowEl.classList.remove('empty');
+    nowEl.textContent = t.title || '廣東話女聲音頻';
+    setTransportEnabled(true);
+
+    if(loadedSrc !== t.src){
+      audio.src = t.src;
+      loadedSrc = t.src;
+    }
+    try{ audio.currentTime = 0; }catch(e){}
+    seek.value = 0;
+    curTimeEl.textContent = '0:00';
+    setStatus('已載入：' + (t.title || t.src) + '（' + (t.voice || '廣東話女聲') + '）。按「播放」開始。', false);
+    updateBtn();
+
+    if(autoplay){
+      var p = audio.play();
+      if(p && p.catch){
+        p.catch(function(){
+          setStatus('瀏覽器阻止自動播放，請再按一次「播放」。', true);
+          updateBtn();
+        });
+      }
+    }
+  }
+
+  function loadEntry(entry, autoplay){
+    current = entry;
+    current.activeIndex = 0;
+    loadActive(autoplay);
+  }
+
+  function resolveAndLoad(autoplay){
+    var sheet = currentSheet();
+    if(!sheet){ loadEntry({ key:'', title:'', tracks:[] }, false); return; }
+    if(sheet.classList.contains('cover')){
+      panel.style.visibility = 'hidden';
+      audio.pause();
+      return;
+    }
+    panel.style.visibility = 'visible';
+    loadEntry(resolveEntry(sheet), autoplay);
+  }
+
+  /* ---------- 控制項 ---------- */
+  playBtn.addEventListener('click', function(){
+    var t = activeTrack();
+    if(!t || !t.src){ setStatus('暫無廣東話音頻，請先加入音頻檔。', true); return; }
+    if(audio.paused){
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){ setStatus('無法播放，請檢查音頻檔是否已上傳。', true); });
+    } else {
+      audio.pause();
+    }
+  });
+  stopBtn.addEventListener('click', function(){
+    audio.pause();
+    try{ audio.currentTime = 0; }catch(e){}
+    seek.value = 0; curTimeEl.textContent = '0:00';
+    setStatus('已停止。', false);
     updateBtn();
   });
-  var searchBtn=document.getElementById('searchBtn');
-  if(searchBtn) searchBtn.addEventListener('click',function(){
+  function skip(delta){
+    if(!isFinite(audio.duration)) return;
+    var next = Math.min(Math.max(0, audio.currentTime + delta), audio.duration || 0);
+    try{ audio.currentTime = next; }catch(e){}
+  }
+  backBtn.addEventListener('click', function(){ skip(-15); });
+  fwdBtn.addEventListener('click', function(){ skip(15); });
+
+  seek.addEventListener('input', function(){
+    if(isFinite(audio.duration) && audio.duration > 0){
+      audio.currentTime = (Number(seek.value)/1000) * audio.duration;
+    }
+    curTimeEl.textContent = fmt(audio.currentTime);
+  });
+  volume.addEventListener('input', function(){
+    audio.volume = Number(volume.value)/100;
+  });
+  audio.volume = 0.8;
+
+  trackSel.addEventListener('change', function(){
+    if(!current || !current.tracks.length) return;
+    current.activeIndex = Number(trackSel.value) || 0;
+    loadActive(false);
+  });
+
+  autoChk.addEventListener('change', function(){ autoContinue = autoChk.checked; });
+
+  audio.addEventListener('timeupdate', function(){
+    if(isFinite(audio.duration) && audio.duration > 0){
+      seek.value = Math.round(audio.currentTime / audio.duration * 1000);
+      durEl.textContent = fmt(audio.duration);
+    }
+    curTimeEl.textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener('loadedmetadata', function(){ durEl.textContent = fmt(audio.duration); });
+  audio.addEventListener('play', updateBtn);
+  audio.addEventListener('pause', updateBtn);
+  audio.addEventListener('ended', function(){
+    // 多分段時自動接續下一段（若開啟自動接續）
+    if(current && current.tracks.length > 1 && autoContinue){
+      var next = (current.activeIndex || 0) + 1;
+      if(next < current.tracks.length && current.tracks[next].src){
+        current.activeIndex = next;
+        trackSel.value = String(next);
+        loadActive(true);
+        return;
+      }
+    }
+    updateBtn();
+    setStatus('本分段播放完畢。', false);
+  });
+  audio.addEventListener('error', function(){
+    var t = activeTrack();
+    if(t && t.src){
+      setStatus('音頻載入失敗（檔案可能尚未上傳或路徑有誤）：' + t.src + '。不會改用普通話或 TTS。', true);
+      setTransportEnabled(false);
+      updateBtn();
+    }
+  });
+
+  /* ---------- 面板開關／與搜尋互斥 ---------- */
+  audioBtn.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    audioBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if(open){
+      var sp = document.getElementById('searchPanel');
+      if(sp && sp.classList.contains('open')){
+        var sc = document.getElementById('searchClose');
+        if(sc) sc.click();
+      }
+      resolveAndLoad(false);
+    } else {
+      audio.pause();
+      updateBtn();
+    }
+  });
+  var searchBtn = document.getElementById('searchBtn');
+  if(searchBtn) searchBtn.addEventListener('click', function(){
     if(panel.classList.contains('open')){
       panel.classList.remove('open');
       audioBtn.setAttribute('aria-pressed','false');
-      stop(); updateBtn();
+      audio.pause();
+      updateBtn();
     }
   });
-  playBtn.addEventListener('click',function(){
-    if(!selectedVoice){ setStatus(PICK_MSG,true); try{ voiceSel.focus(); }catch(e){} return; }
-    if(state==='playing') pause();
-    else if(state==='paused') resume();
-    else startPage();
-  });
-  stopBtn.addEventListener('click',stop);
-  testBtn.addEventListener('click',function(){
-    if(!selectedVoice){ setStatus(PICK_MSG,true); try{ voiceSel.focus(); }catch(e){} return; }
-    try{ synth.cancel(); }catch(e){}
-    var u=new SpeechSynthesisUtterance(TEST_SENTENCE);
-    u.lang=selectedVoice.lang||'yue-HK'; u.voice=selectedVoice; u.rate=rate; u.pitch=1;
-    u.onend=function(){ setStatus('測試語音播放完畢。',false); };
-    u.onerror=function(e){ if(e&&e.error!=='canceled'&&e.error!=='interrupted') setStatus('測試失敗：'+(e.error||'未知錯誤')+'，可嘗試另一個語音。',true); };
-    setStatus('正在測試：'+(selectedVoice.name||selectedVoice.lang),false);
-    synth.speak(u);
-  });
-  redetectBtn.addEventListener('click',function(){
-    setStatus('正在重新偵測語音…',false);
-    try{ synth.getVoices(); }catch(e){}
-    refreshVoices();
-    scheduleVoiceRetries(true);
-  });
-  debugToggle.addEventListener('click',function(){
-    var show=debugWrap.hidden;
-    debugWrap.hidden=!show;
-    debugToggle.textContent=show?'收合除錯資訊':'除錯資訊';
-    if(show) renderDebug();
-  });
-  voiceSel.addEventListener('change',function(){
-    var val=voiceSel.value;
-    if(val==='__pick__'||val===''){
-      selectedVoice=null; selectedURI=null; updateBtn(); setStatus(PICK_MSG,true); return;
-    }
-    var v=allVoices[Number(val)]||null;
-    selectedVoice=v; selectedURI=v?v.voiceURI:null;
-    if(v&&isCantonese(v)) setStatus('已選擇粵語語音：'+(v.name||v.lang)+'。按「播放」朗讀目前頁面。',false);
-    else if(v) setStatus('已手動選擇「'+(v.name||v.lang)+'」。此語音未被自動標記為粵語，請確認它確實是廣東話；系統不會自動改用普通話。',true);
-    if(wantPlay) startPage(); else updateBtn();
-  });
-  rateSel.addEventListener('change',function(){
-    rate=parseFloat(rateSel.value)||1;
-    if(wantPlay) startPage();
-  });
-  autoChk.addEventListener('change',function(){ autoContinue=autoChk.checked; });
-  var retryLeft=6;
-  function scheduleVoiceRetries(force){
-    if(force) retryLeft=6;
-    if(retryLeft<=0) return;
-    retryLeft--;
-    setTimeout(function(){
-      refreshVoices();
-      if(!allVoices.length && retryLeft>0) scheduleVoiceRetries(false);
-    },700);
-  }
-  function ensureVoiceAfterFlip(){
-    var all=synth.getVoices()||[];
-    if(!all.length){ scheduleVoiceRetries(false); return; }
-    if(selectedVoice && !all.some(function(v){return v.voiceURI===selectedVoice.voiceURI;})){
-      selectedVoice=null; selectedURI=null; refreshVoices();
-    }
-  }
-  if('onvoiceschanged' in synth) synth.onvoiceschanged=refreshVoices;
-  synth.addEventListener('voiceschanged',refreshVoices);
-  refreshVoices();
-  scheduleVoiceRetries(true);
 
-  /* 翻頁：播放中且開啟自動接續則朗讀新頁；暫停中翻頁則停止；封面停止並隱藏面板 */
-  var lastSheet=currentSheet();
-  if(lastSheet&&lastSheet.classList.contains('cover')) panel.style.visibility='hidden';
-  var sheetObs=new MutationObserver(function(){
-    var a=currentSheet();
-    if(a===lastSheet) return;
-    lastSheet=a;
+  /* ---------- 翻頁：自動載入，播放中且開啟接續則自動播放 ---------- */
+  lastSheet = currentSheet();
+  if(lastSheet && lastSheet.classList.contains('cover')) panel.style.visibility = 'hidden';
+  var sheetObs = new MutationObserver(function(){
+    var a = currentSheet();
+    if(a === lastSheet) return;
+    lastSheet = a;
     if(!a) return;
-    var cover=a.classList.contains('cover');
-    panel.style.visibility=cover?'hidden':'visible';
-    if(cover){ if(wantPlay) stop(); return; }
-    ensureVoiceAfterFlip();
-    if(wantPlay){
-      if(state==='playing'){ if(autoContinue) startPage(); else stop(); }
-      else if(state==='paused'){ stop(); }
-    }
+    var cover = a.classList.contains('cover');
+    panel.style.visibility = cover ? 'hidden' : 'visible';
+    if(cover){ audio.pause(); return; }
+
+    var wasPlaying = !audio.paused && !!audio.src;
+    // 面板關閉且未播放時，不預載，節省頻寬；開啟面板時再載入
+    if(!panel.classList.contains('open') && !wasPlaying) return;
+
+    var entry = resolveEntry(a);
+    current = entry;
+    current.activeIndex = 0;
+    var shouldAuto = autoContinue && wasPlaying;
+    loadActive(shouldAuto);
   });
   document.querySelectorAll('.sheet').forEach(function(s){
-    sheetObs.observe(s,{attributes:true,attributeFilter:['class']});
+    sheetObs.observe(s, { attributes:true, attributeFilter:['class'] });
   });
 
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden&&state==='playing') pause();
-    else if(!document.hidden){ refreshVoices(); renderDebug(); }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) audio.pause();
   });
-  window.addEventListener('beforeunload',function(){ try{ synth.cancel(); }catch(e){} });
+  window.addEventListener('beforeunload', function(){ try{ audio.pause(); }catch(e){} });
 
-  /* 對抗 Chrome／iOS 長時間暫停或中斷：定時 resume，卡住時重讀目前片段 */
-  setInterval(function(){
-    if(!wantPlay||state!=='playing') return;
-    if(synth.paused){ try{ synth.resume(); }catch(e){} return; }
-    if(!synth.speaking&&!synth.pending&&Date.now()-lastProgress>6000){
-      session++;
-      if(idx<chunks.length) speakIndex(idx);
-    }
-  },4000);
-
-  refreshVoices();
   updateBtn();
+
+  // 供批量製作／除錯使用：window.FTJAudio.reload()
+  window.FTJAudio = {
+    manifest: MANIFEST,
+    reload: function(autoplay){ resolveAndLoad(!!autoplay); },
+    play: function(){ playBtn.click(); },
+    pause: function(){ audio.pause(); },
+    current: function(){ return current; }
+  };
 })();
 </script>
 </body>

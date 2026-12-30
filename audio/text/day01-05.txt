@@ -1,0 +1,4 @@
+Anthropic 修訂 Claude 章程，為自主 AI 代理立規矩，同步推 Opus 5.6 與 Sonnet 5.6
+
+Anthropic 於 12 月 21 日為 Claude 推出新防護措施，修訂後的《Claude 章程》要求 Claude 與其他 AI 系統合作時標記可疑指令、通報未授權行為，並在可能造成危害前尋求人類確認，即使未被要求也要通報。章程又指示 Claude 不要盲從其他 AI 系統轉交的命令，要抵抗其他系統施壓違規；無法安全完成任務時應停手而非繞過限制。同日 Anthropic 推出 Claude Opus 5.6 與 Claude Sonnet 5.6 兩款新模型，主打在不增加使用成本下提升複雜商業任務能力，與 OpenAI 正面較量。
+2026-12-21 · 來源：Anthropic 官方
