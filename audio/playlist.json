@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "base": "audio/",
   "voice": {
     "lang": "yue-HK",
@@ -9,31 +9,32 @@
     "provider": "edge-tts",
     "rate": "-5%",
     "note": "所有預製音頻一律使用廣東話女聲（Cantonese female, yue-HK / zh-HK），統一使用 edge-tts zh-HK-HiuMaanNeural；禁止男聲、禁止普通話/國語、禁止任何 Web Speech TTS fallback。音頻由 edge-tts（Microsoft Edge 線上端點）合成，僅供個人非商業使用。",
-    "words": "audio/words/<key>.json：edge-tts WordBoundary（offset/duration 100ns→秒），與 MP3 同一次合成"
+    "words": "audio/words/<key>.json：edge-tts WordBoundary（offset/duration 100ns→秒），與音檔同一次合成"
   },
   "generatedAt": "2026-12-31",
   "sheetIndex": {
     "2": "intro",
-    "3": "day01",
-    "4": "day02",
-    "5": "day03",
-    "6": "day04",
-    "7": "day05",
-    "8": "day06",
-    "9": "day07",
-    "10": "day08",
-    "11": "ch1",
-    "12": "ch2",
-    "13": "ch3",
-    "14": "ch4",
-    "15": "ch5",
-    "16": "ch6",
-    "17": "ch7",
-    "18": "ch8",
-    "19": "ch9",
-    "20": "ch10",
-    "21": "ch11",
-    "22": "ch12"
+    "3": "week01",
+    "4": "day01",
+    "5": "day02",
+    "6": "day03",
+    "7": "day04",
+    "8": "day05",
+    "9": "day06",
+    "10": "day07",
+    "11": "day08",
+    "12": "ch1",
+    "13": "ch2",
+    "14": "ch3",
+    "15": "ch4",
+    "16": "ch5",
+    "17": "ch6",
+    "18": "ch7",
+    "19": "ch8",
+    "20": "ch9",
+    "21": "ch10",
+    "22": "ch11",
+    "23": "ch12"
   },
   "pages": {
     "intro": {
@@ -96,7 +97,7 @@
     },
     "day01": {
       "title": "2026-12-24 創刊號（DAY 01）",
-      "sheetIndex": 3,
+      "sheetIndex": 4,
       "tracks": [
         {
           "key": "day01-01",
@@ -161,7 +162,7 @@
     },
     "day02": {
       "title": "2026-12-25（DAY 02）",
-      "sheetIndex": 4,
+      "sheetIndex": 5,
       "tracks": [
         {
           "key": "day02-01",
@@ -193,7 +194,7 @@
     },
     "day03": {
       "title": "2026-12-26（DAY 03）",
-      "sheetIndex": 5,
+      "sheetIndex": 6,
       "tracks": [
         {
           "key": "day03-01",
@@ -212,7 +213,7 @@
     },
     "day04": {
       "title": "2026-12-27（DAY 04）",
-      "sheetIndex": 6,
+      "sheetIndex": 7,
       "tracks": [
         {
           "key": "day04-01",
@@ -231,7 +232,7 @@
     },
     "day05": {
       "title": "2026-12-28（DAY 05）",
-      "sheetIndex": 7,
+      "sheetIndex": 8,
       "tracks": [
         {
           "key": "day05-01",
@@ -250,7 +251,7 @@
     },
     "day06": {
       "title": "2026-12-29（DAY 06）",
-      "sheetIndex": 8,
+      "sheetIndex": 9,
       "tracks": [
         {
           "key": "day06-01",
@@ -282,7 +283,7 @@
     },
     "day07": {
       "title": "2026-12-30（DAY 07）",
-      "sheetIndex": 9,
+      "sheetIndex": 10,
       "tracks": [
         {
           "key": "day07-01",
@@ -314,7 +315,7 @@
     },
     "day08": {
       "title": "第 8 篇｜2026.12.31",
-      "sheetIndex": 10,
+      "sheetIndex": 11,
       "tracks": [
         {
           "key": "day08-01",
@@ -372,7 +373,7 @@
     },
     "ch1": {
       "title": "第一章　本週總覽",
-      "sheetIndex": 11,
+      "sheetIndex": 12,
       "tracks": [
         {
           "key": "ch1-01",
@@ -430,7 +431,7 @@
     },
     "ch2": {
       "title": "第二章　AI 模型與智能體",
-      "sheetIndex": 12,
+      "sheetIndex": 13,
       "tracks": [
         {
           "key": "ch2-01",
@@ -514,7 +515,7 @@
     },
     "ch3": {
       "title": "第三章　半導體與芯片設計",
-      "sheetIndex": 13,
+      "sheetIndex": 14,
       "tracks": [
         {
           "key": "ch3-01",
@@ -598,7 +599,7 @@
     },
     "ch4": {
       "title": "第四章　機器人與物理 AI",
-      "sheetIndex": 14,
+      "sheetIndex": 15,
       "tracks": [
         {
           "key": "ch4-01",
@@ -682,7 +683,7 @@
     },
     "ch5": {
       "title": "第五章　量子計算與糾錯",
-      "sheetIndex": 15,
+      "sheetIndex": 16,
       "tracks": [
         {
           "key": "ch5-01",
@@ -779,7 +780,7 @@
     },
     "ch6": {
       "title": "第六章　能源與電力系統",
-      "sheetIndex": 16,
+      "sheetIndex": 17,
       "tracks": [
         {
           "key": "ch6-01",
@@ -904,7 +905,7 @@
     },
     "ch7": {
       "title": "第七章　自動駕駛與智能交通",
-      "sheetIndex": 17,
+      "sheetIndex": 18,
       "tracks": [
         {
           "key": "ch7-01",
@@ -988,7 +989,7 @@
     },
     "ch8": {
       "title": "第八章　腦機接口與精準醫療",
-      "sheetIndex": 18,
+      "sheetIndex": 19,
       "tracks": [
         {
           "key": "ch8-01",
@@ -1072,7 +1073,7 @@
     },
     "ch9": {
       "title": "第九章　太空科技與商業航天",
-      "sheetIndex": 19,
+      "sheetIndex": 20,
       "tracks": [
         {
           "key": "ch9-01",
@@ -1156,7 +1157,7 @@
     },
     "ch10": {
       "title": "第十章　網絡安全與可信 AI",
-      "sheetIndex": 20,
+      "sheetIndex": 21,
       "tracks": [
         {
           "key": "ch10-01",
@@ -1227,7 +1228,7 @@
     },
     "ch11": {
       "title": "第十一章　新材料與先進製造",
-      "sheetIndex": 21,
+      "sheetIndex": 22,
       "tracks": [
         {
           "key": "ch11-01",
@@ -1311,7 +1312,7 @@
     },
     "ch12": {
       "title": "第十二章　生物科技與生命科學",
-      "sheetIndex": 22,
+      "sheetIndex": 23,
       "tracks": [
         {
           "key": "ch12-01",
@@ -1390,6 +1391,25 @@
           "engineVoice": "zh-HK-HiuMaanNeural",
           "wordsFile": "words/ch12-06.json",
           "words": 522
+        }
+      ]
+    },
+    "week01": {
+      "title": "本週鏈條｜2026 年第 52 週",
+      "sheetIndex": 3,
+      "tracks": [
+        {
+          "key": "week01-01",
+          "title": "第 1 段·本週鏈條",
+          "src": "week01/week01-01.mp3",
+          "plannedSrc": "week01/week01-01.mp3",
+          "textFile": "text/week01.txt",
+          "chars": 1237,
+          "status": "ready",
+          "voice": "廣東話女聲（HiuMaan）",
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/week01-01.json",
+          "words": 662
         }
       ]
     }
