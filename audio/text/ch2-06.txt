@@ -1,0 +1,4 @@
+《Simulating Training Data Leakage in Multiple-Choice Benchmarks》（arXiv:2505.24263，2025）在 MMLU、HellaSwag 上模擬泄漏，n-gram 方法 F1 超過 81%，並指出多方法組合會提高召回但也增加假陽性。《How Much Can We Forget about Data Contamination?》（arXiv:2410.03249，2025）發現當乾淨數據量超過 Chinchilla 五倍時，即使重複 144 次的樣本也可能被遺忘。《Reasoning or Memorization?》（arXiv:2507.10532，2025）發現 Qwen2.5 系列在 MATH-500、AMC、AIME 等基準上存在污染，並以全新生成的 RandomCalculation 數據集重測；LastingBench（arXiv:2506.21614，2025）則稱長上下文問答基準的知識泄漏已廣泛存在。
+未來 1–5 年判斷
+推測：公開基準的「通貨膨脹」會加劇，評估重心會轉向時間隔離的私有測試集、真實工作流、Agent 任務成功率與成本、延遲、安全的綜合指標；第三方獨立複測與可復現評估會成為採購與監管的重要依據。可觀察指標包括新基準在模型改寫與時間推移後的穩定性、私有真實任務與公開分數的差距、第三方複測結果、污染檢測的假陽性率，以及版本更新後的回歸測試。
+可核實來源：
