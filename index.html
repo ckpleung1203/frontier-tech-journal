@@ -2793,12 +2793,24 @@ window.FTJ_AUDIO_MANIFEST = {
     var m = Math.floor(t/60), s = Math.floor(t%60);
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
+  var FTJ_ASSET_VER = '20261231-sync2';
+  function bustAsset(u){
+    if(!u) return u;
+    if(/[?&]v=/.test(u)) return u;
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'v=' + FTJ_ASSET_VER;
+  }
+  window.ftjBust = bustAsset;
   function resolveSrc(src){
     if(!src) return '';
-    if(/^(https?:|file:|data:|blob:|\/\/)/.test(src) || src.charAt(0) === '/') return src;
-    if(/^audio\//.test(src)) return src;
-    var base = (MANIFEST.base || 'audio/').replace(/\/?$/, '/');
-    return base + src.replace(/^\//, '');
+    var out;
+    if(/^(https?:|file:|data:|blob:|\/\/)/.test(src) || src.charAt(0) === '/') out = src;
+    else if(/^audio\//.test(src)) out = src;
+    else {
+      var base = (MANIFEST.base || 'audio/').replace(/\/?$/, '/');
+      out = base + src.replace(/^\//, '');
+    }
+    /* 重新合成後同 URL 會被瀏覽器快取（Pages max-age=600），加版本戳強制取新檔 */
+    return bustAsset(out);
   }
   function normKey(s){
     return (s || '').toString().trim().toLowerCase().replace(/\s+/g,'')
@@ -3574,8 +3586,12 @@ window.FTJ_AUDIO_MANIFEST = {
   /* 整頁順序對位：同一頁各段是正文的連續切片，逐段以「上一段結束位置」為起點，
      避免同字句重複出現時錨點跳到頁面另一端。第一次對位後整頁結果入快取。 */
   var pageMap = {};
+  var prepFail = 0;   /* words 載入連續失敗計數，成功後歸零，用於延遲重試 */
 
-  function wordsUrlFor(man, tr) { return (man.base || 'audio/') + tr.wordsFile; }
+  function wordsUrlFor(man, tr) {
+    var u = (man.base || 'audio/') + tr.wordsFile;
+    return window.ftjBust ? window.ftjBust(u) : u;
+  }
 
   function mapPage(pk, pg, lists) {
     var text = collect(activeBody()).text, cur = 0, res = [];
@@ -3636,20 +3652,41 @@ window.FTJ_AUDIO_MANIFEST = {
 
     var urls = [];
     for (var k = 0; k < pg.tracks.length; k++) urls.push(wordsUrlFor(man, pg.tracks[k]));
-    Promise.all(urls.map(function (u) {
+    function fetchJsonRetry(u, attempt) {
+      attempt = attempt || 0;
       if (wordsCache[u]) return Promise.resolve(wordsCache[u]);
-      return fetch(u, { cache: 'force-cache' }).then(function (r) {
+      return fetch(u, { cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      }).then(function (d) { wordsCache[u] = d; return d; });
-    })).then(function (lists) {
+      }).then(function (d) { wordsCache[u] = d; return d; })
+        .catch(function (e) {
+          /* GitHub Pages 間歇 503／網絡抖動：指數退避重試，避免一次失敗就永久無高亮 */
+          if (attempt < 4) {
+            return new Promise(function (res) {
+              setTimeout(function () { res(fetchJsonRetry(u, attempt + 1)); }, 400 * Math.pow(2, attempt));
+            });
+          }
+          throw e;
+        });
+    }
+    Promise.all(urls.map(fetchJsonRetry)).then(function (lists) {
       var now = curEntry();
       if (!now || now.key !== c.key) return;      /* 期間已換頁 */
+      prepFail = 0;
       var mp = mapPage(pk, pg, lists);
       mp.tracks = pg.tracks.length;
       build(curEntry().activeIndex || 0, mp.words, mp.ranges);
     }).catch(function (e) {
       window.FTJ_HL_DEBUG = { key: c.key, skip: 'words-fetch-failed', error: String(e && e.message || e) };
+      /* 最終仍失敗：延遲重試整頁 prep（最多 5 次），用戶停留本頁時可自行恢復，不必手動重載 */
+      prepFail++;
+      if (prepFail <= 5) {
+        var delay = 1200 * prepFail;
+        setTimeout(function () {
+          var now2 = curEntry();
+          if (now2 && now2.key === c.key) schedulePrep();
+        }, delay);
+      }
     });
   }
 
