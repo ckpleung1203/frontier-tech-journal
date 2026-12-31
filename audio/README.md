@@ -137,3 +137,14 @@ python3 audio/extract_all.py --finalize   # 只重建內嵌清單（不動 src�
 ```
 
 `extract_all.py` 會掃描 `index.html` 的 20 個可讀分頁（導讀、12 章、7 個每日頁），只讀可見正文，跳過圖片、base64、腳本、樣式、按鈕、工具列與 YouTube 影片卡；`index.html` 只改寫內嵌清單區塊，其餘位元組保持不變。
+
+## 逐詞時間軸（pilot：第二章）
+
+```bash
+python3 audio/gen_words.py --page ch2            # 一次合成 MP3 + words JSON（不會重用舊時間軸）
+python3 audio/gen_words.py --page ch2 --force    # 強制重生
+```
+
+`gen_words.py` 用 edge-tts（`zh-HK-HiuMaanNeural`、`rate=-5%`、`boundary="WordBoundary"`）在**同一次串流**同時寫出 MP3 與 `audio/words/<key>.json`，內容為 `[{t,d,text}]`（`t` / `d` 為秒，由 WSS 的 100ns tick 換算）。注意 edge-tts 對粵語預設只回 `SentenceBoundary`，必須顯式指定 `boundary="WordBoundary"` 才有逐詞邊界。目前只有第二章六段（`ch2-01..06`）有時間軸，其餘 139 段仍只有 MP3，前端遇到沒有 `wordsFile` 的頁面一律不高亮（不做字數比例推算）。
+
+預覽入口：`/pilot.html`（由同一份 `index.html` 加上頂部提示條產生，正式版仍是 `index.html`）。

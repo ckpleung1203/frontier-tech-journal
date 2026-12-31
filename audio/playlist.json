@@ -8,7 +8,8 @@
     "engineVoice": "zh-HK-HiuMaanNeural",
     "provider": "edge-tts",
     "rate": "-5%",
-    "note": "所有預製音頻一律使用廣東話女聲（Cantonese female, yue-HK / zh-HK），統一使用 edge-tts zh-HK-HiuMaanNeural；禁止男聲、禁止普通話/國語、禁止任何 Web Speech TTS fallback。音頻由 edge-tts（Microsoft Edge 線上端點）合成，僅供個人非商業使用。"
+    "note": "所有預製音頻一律使用廣東話女聲（Cantonese female, yue-HK / zh-HK），統一使用 edge-tts zh-HK-HiuMaanNeural；禁止男聲、禁止普通話/國語、禁止任何 Web Speech TTS fallback。音頻由 edge-tts（Microsoft Edge 線上端點）合成，僅供個人非商業使用。",
+    "words": "audio/words/<key>.json：edge-tts WordBoundary（offset/duration 100ns→秒），與音檔同一次合成"
   },
   "generatedAt": "2026-12-31",
   "sheetIndex": {
@@ -756,7 +757,9 @@
           "chars": 1084,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-01.json",
+          "words": 493
         },
         {
           "key": "ch2-02",
@@ -767,7 +770,9 @@
           "chars": 1077,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-02.json",
+          "words": 456
         },
         {
           "key": "ch2-03",
@@ -778,7 +783,9 @@
           "chars": 843,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-03.json",
+          "words": 402
         },
         {
           "key": "ch2-04",
@@ -789,7 +796,9 @@
           "chars": 1010,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-04.json",
+          "words": 494
         },
         {
           "key": "ch2-05",
@@ -800,7 +809,9 @@
           "chars": 1002,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-05.json",
+          "words": 458
         },
         {
           "key": "ch2-06",
@@ -811,7 +822,9 @@
           "chars": 1211,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-06.json",
+          "words": 495
         }
       ]
     },
