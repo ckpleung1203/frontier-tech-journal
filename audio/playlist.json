@@ -9,7 +9,7 @@
     "provider": "edge-tts",
     "rate": "-5%",
     "note": "所有預製音頻一律使用廣東話女聲（Cantonese female, yue-HK / zh-HK），統一使用 edge-tts zh-HK-HiuMaanNeural；禁止男聲、禁止普通話/國語、禁止任何 Web Speech TTS fallback。音頻由 edge-tts（Microsoft Edge 線上端點）合成，僅供個人非商業使用。",
-    "words": "audio/words/<key>.json：edge-tts WordBoundary（offset/duration 100ns→秒），與音檔同一次合成"
+    "words": "audio/words/<key>.json：edge-tts WordBoundary（offset/duration 100ns→秒），與 MP3 同一次合成"
   },
   "generatedAt": "2026-12-31",
   "sheetIndex": {
@@ -48,7 +48,9 @@
           "chars": 150,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-01.json",
+          "words": 89
         },
         {
           "key": "intro-02",
@@ -59,7 +61,9 @@
           "chars": 187,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-02.json",
+          "words": 108
         },
         {
           "key": "intro-03",
@@ -70,7 +74,9 @@
           "chars": 171,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-03.json",
+          "words": 95
         },
         {
           "key": "intro-04",
@@ -81,7 +87,9 @@
           "chars": 147,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-04.json",
+          "words": 99
         },
         {
           "key": "intro-05",
@@ -92,7 +100,9 @@
           "chars": 182,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-05.json",
+          "words": 97
         },
         {
           "key": "intro-06",
@@ -103,7 +113,9 @@
           "chars": 168,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-06.json",
+          "words": 89
         },
         {
           "key": "intro-07",
@@ -114,7 +126,9 @@
           "chars": 156,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-07.json",
+          "words": 94
         },
         {
           "key": "intro-08",
@@ -125,7 +139,9 @@
           "chars": 164,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-08.json",
+          "words": 96
         },
         {
           "key": "intro-09",
@@ -136,7 +152,9 @@
           "chars": 206,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-09.json",
+          "words": 115
         },
         {
           "key": "intro-10",
@@ -147,7 +165,9 @@
           "chars": 164,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-10.json",
+          "words": 99
         },
         {
           "key": "intro-11",
@@ -158,7 +178,9 @@
           "chars": 186,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-11.json",
+          "words": 99
         },
         {
           "key": "intro-12",
@@ -169,7 +191,9 @@
           "chars": 191,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-12.json",
+          "words": 112
         }
       ]
     },
@@ -186,7 +210,9 @@
           "chars": 328,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-01.json",
+          "words": 165
         },
         {
           "key": "day01-02",
@@ -197,7 +223,9 @@
           "chars": 320,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-02.json",
+          "words": 159
         },
         {
           "key": "day01-03",
@@ -208,7 +236,9 @@
           "chars": 281,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-03.json",
+          "words": 142
         },
         {
           "key": "day01-04",
@@ -219,7 +249,9 @@
           "chars": 286,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-04.json",
+          "words": 164
         },
         {
           "key": "day01-05",
@@ -230,7 +262,9 @@
           "chars": 270,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-05.json",
+          "words": 131
         },
         {
           "key": "day01-06",
@@ -241,7 +275,9 @@
           "chars": 184,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-06.json",
+          "words": 86
         },
         {
           "key": "day01-07",
@@ -252,7 +288,9 @@
           "chars": 279,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-07.json",
+          "words": 138
         },
         {
           "key": "day01-08",
@@ -263,7 +301,9 @@
           "chars": 283,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-08.json",
+          "words": 122
         },
         {
           "key": "day01-09",
@@ -274,7 +314,9 @@
           "chars": 245,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-09.json",
+          "words": 123
         },
         {
           "key": "day01-10",
@@ -285,7 +327,9 @@
           "chars": 237,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-10.json",
+          "words": 117
         },
         {
           "key": "day01-11",
@@ -296,7 +340,9 @@
           "chars": 251,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-11.json",
+          "words": 119
         },
         {
           "key": "day01-12",
@@ -307,7 +353,9 @@
           "chars": 215,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-12.json",
+          "words": 123
         },
         {
           "key": "day01-13",
@@ -318,7 +366,9 @@
           "chars": 177,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-13.json",
+          "words": 106
         }
       ],
       "skippedVideoCards": [
@@ -341,7 +391,9 @@
           "chars": 183,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-01.json",
+          "words": 103
         },
         {
           "key": "day02-02",
@@ -352,7 +404,9 @@
           "chars": 167,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-02.json",
+          "words": 85
         },
         {
           "key": "day02-03",
@@ -363,7 +417,9 @@
           "chars": 83,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-03.json",
+          "words": 59
         },
         {
           "key": "day02-04",
@@ -374,7 +430,9 @@
           "chars": 200,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-04.json",
+          "words": 109
         },
         {
           "key": "day02-05",
@@ -385,7 +443,9 @@
           "chars": 111,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-05.json",
+          "words": 63
         },
         {
           "key": "day02-06",
@@ -396,7 +456,9 @@
           "chars": 173,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-06.json",
+          "words": 92
         },
         {
           "key": "day02-07",
@@ -407,7 +469,9 @@
           "chars": 82,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-07.json",
+          "words": 53
         },
         {
           "key": "day02-08",
@@ -418,7 +482,9 @@
           "chars": 110,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-08.json",
+          "words": 63
         },
         {
           "key": "day02-09",
@@ -429,7 +495,9 @@
           "chars": 103,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-09.json",
+          "words": 56
         }
       ]
     },
@@ -446,7 +514,9 @@
           "chars": 154,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day03-01.json",
+          "words": 91
         },
         {
           "key": "day03-02",
@@ -457,7 +527,9 @@
           "chars": 111,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day03-02.json",
+          "words": 75
         },
         {
           "key": "day03-03",
@@ -468,7 +540,9 @@
           "chars": 114,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day03-03.json",
+          "words": 68
         },
         {
           "key": "day03-04",
@@ -479,7 +553,9 @@
           "chars": 124,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day03-04.json",
+          "words": 71
         },
         {
           "key": "day03-05",
@@ -490,7 +566,9 @@
           "chars": 108,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day03-05.json",
+          "words": 67
         },
         {
           "key": "day03-06",
@@ -501,7 +579,9 @@
           "chars": 122,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day03-06.json",
+          "words": 84
         }
       ]
     },
@@ -518,7 +598,9 @@
           "chars": 172,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day04-01.json",
+          "words": 100
         },
         {
           "key": "day04-02",
@@ -529,7 +611,9 @@
           "chars": 112,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day04-02.json",
+          "words": 66
         },
         {
           "key": "day04-03",
@@ -540,7 +624,9 @@
           "chars": 157,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day04-03.json",
+          "words": 74
         },
         {
           "key": "day04-04",
@@ -551,7 +637,9 @@
           "chars": 140,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day04-04.json",
+          "words": 91
         },
         {
           "key": "day04-05",
@@ -562,7 +650,9 @@
           "chars": 153,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day04-05.json",
+          "words": 79
         }
       ]
     },
@@ -579,7 +669,9 @@
           "chars": 161,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day05-01.json",
+          "words": 93
         },
         {
           "key": "day05-02",
@@ -590,7 +682,9 @@
           "chars": 137,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day05-02.json",
+          "words": 94
         },
         {
           "key": "day05-03",
@@ -601,7 +695,9 @@
           "chars": 144,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day05-03.json",
+          "words": 100
         },
         {
           "key": "day05-04",
@@ -612,7 +708,9 @@
           "chars": 156,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day05-04.json",
+          "words": 95
         }
       ]
     },
@@ -629,7 +727,9 @@
           "chars": 422,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day06-01.json",
+          "words": 221
         },
         {
           "key": "day06-02",
@@ -640,7 +740,9 @@
           "chars": 394,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day06-02.json",
+          "words": 218
         },
         {
           "key": "day06-03",
@@ -651,7 +753,9 @@
           "chars": 377,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day06-03.json",
+          "words": 215
         }
       ]
     },
@@ -668,7 +772,9 @@
           "chars": 295,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day07-01.json",
+          "words": 169
         },
         {
           "key": "day07-02",
@@ -679,7 +785,9 @@
           "chars": 324,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day07-02.json",
+          "words": 171
         },
         {
           "key": "day07-03",
@@ -690,7 +798,9 @@
           "chars": 295,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day07-03.json",
+          "words": 167
         }
       ]
     },
@@ -707,7 +817,9 @@
           "chars": 1166,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch1-01.json",
+          "words": 558
         },
         {
           "key": "ch1-02",
@@ -718,7 +830,9 @@
           "chars": 897,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch1-02.json",
+          "words": 452
         },
         {
           "key": "ch1-03",
@@ -729,7 +843,9 @@
           "chars": 986,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch1-03.json",
+          "words": 502
         },
         {
           "key": "ch1-04",
@@ -740,7 +856,9 @@
           "chars": 972,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch1-04.json",
+          "words": 457
         }
       ]
     },
@@ -841,7 +959,9 @@
           "chars": 925,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-01.json",
+          "words": 443
         },
         {
           "key": "ch3-02",
@@ -852,7 +972,9 @@
           "chars": 982,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-02.json",
+          "words": 465
         },
         {
           "key": "ch3-03",
@@ -863,7 +985,9 @@
           "chars": 1015,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-03.json",
+          "words": 494
         },
         {
           "key": "ch3-04",
@@ -874,7 +998,9 @@
           "chars": 983,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-04.json",
+          "words": 498
         },
         {
           "key": "ch3-05",
@@ -885,7 +1011,9 @@
           "chars": 997,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-05.json",
+          "words": 501
         },
         {
           "key": "ch3-06",
@@ -896,7 +1024,9 @@
           "chars": 947,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-06.json",
+          "words": 504
         }
       ]
     },
@@ -913,7 +1043,9 @@
           "chars": 860,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-01.json",
+          "words": 438
         },
         {
           "key": "ch4-02",
@@ -924,7 +1056,9 @@
           "chars": 909,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-02.json",
+          "words": 434
         },
         {
           "key": "ch4-03",
@@ -935,7 +1069,9 @@
           "chars": 892,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-03.json",
+          "words": 433
         },
         {
           "key": "ch4-04",
@@ -946,7 +1082,9 @@
           "chars": 914,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-04.json",
+          "words": 455
         },
         {
           "key": "ch4-05",
@@ -957,7 +1095,9 @@
           "chars": 809,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-05.json",
+          "words": 419
         },
         {
           "key": "ch4-06",
@@ -968,7 +1108,9 @@
           "chars": 855,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-06.json",
+          "words": 413
         },
         {
           "key": "ch4-07",
@@ -979,7 +1121,9 @@
           "chars": 915,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-07.json",
+          "words": 433
         },
         {
           "key": "ch4-08",
@@ -990,7 +1134,9 @@
           "chars": 895,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-08.json",
+          "words": 473
         }
       ]
     },
@@ -1007,7 +1153,9 @@
           "chars": 796,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-01.json",
+          "words": 407
         },
         {
           "key": "ch5-02",
@@ -1018,7 +1166,9 @@
           "chars": 778,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-02.json",
+          "words": 389
         },
         {
           "key": "ch5-03",
@@ -1029,7 +1179,9 @@
           "chars": 844,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-03.json",
+          "words": 431
         },
         {
           "key": "ch5-04",
@@ -1040,7 +1192,9 @@
           "chars": 842,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-04.json",
+          "words": 436
         },
         {
           "key": "ch5-05",
@@ -1051,7 +1205,9 @@
           "chars": 701,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-05.json",
+          "words": 363
         },
         {
           "key": "ch5-06",
@@ -1062,7 +1218,9 @@
           "chars": 885,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-06.json",
+          "words": 443
         },
         {
           "key": "ch5-07",
@@ -1073,7 +1231,9 @@
           "chars": 806,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-07.json",
+          "words": 419
         },
         {
           "key": "ch5-08",
@@ -1084,7 +1244,9 @@
           "chars": 778,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-08.json",
+          "words": 410
         },
         {
           "key": "ch5-09",
@@ -1095,7 +1257,9 @@
           "chars": 975,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-09.json",
+          "words": 469
         }
       ]
     },
@@ -1112,7 +1276,9 @@
           "chars": 3288,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-01.json",
+          "words": 1649
         },
         {
           "key": "ch6-02",
@@ -1123,7 +1289,9 @@
           "chars": 798,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-02.json",
+          "words": 398
         },
         {
           "key": "ch6-03",
@@ -1134,7 +1302,9 @@
           "chars": 834,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-03.json",
+          "words": 449
         },
         {
           "key": "ch6-04",
@@ -1145,7 +1315,9 @@
           "chars": 859,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-04.json",
+          "words": 448
         },
         {
           "key": "ch6-05",
@@ -1156,7 +1328,9 @@
           "chars": 784,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-05.json",
+          "words": 406
         },
         {
           "key": "ch6-06",
@@ -1167,7 +1341,9 @@
           "chars": 898,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-06.json",
+          "words": 464
         },
         {
           "key": "ch6-07",
@@ -1178,7 +1354,9 @@
           "chars": 913,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-07.json",
+          "words": 477
         },
         {
           "key": "ch6-08",
@@ -1189,7 +1367,9 @@
           "chars": 898,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-08.json",
+          "words": 459
         },
         {
           "key": "ch6-09",
@@ -1200,7 +1380,9 @@
           "chars": 957,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-09.json",
+          "words": 467
         }
       ],
       "skippedVideoCards": []
@@ -1218,7 +1400,9 @@
           "chars": 774,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-01.json",
+          "words": 394
         },
         {
           "key": "ch7-02",
@@ -1229,7 +1413,9 @@
           "chars": 731,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-02.json",
+          "words": 373
         },
         {
           "key": "ch7-03",
@@ -1240,7 +1426,9 @@
           "chars": 782,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-03.json",
+          "words": 396
         },
         {
           "key": "ch7-04",
@@ -1251,7 +1439,9 @@
           "chars": 782,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-04.json",
+          "words": 373
         },
         {
           "key": "ch7-05",
@@ -1262,7 +1452,9 @@
           "chars": 826,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-05.json",
+          "words": 431
         },
         {
           "key": "ch7-06",
@@ -1273,7 +1465,9 @@
           "chars": 798,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-06.json",
+          "words": 406
         },
         {
           "key": "ch7-07",
@@ -1284,7 +1478,9 @@
           "chars": 817,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-07.json",
+          "words": 384
         },
         {
           "key": "ch7-08",
@@ -1295,7 +1491,9 @@
           "chars": 745,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-08.json",
+          "words": 372
         }
       ]
     },
@@ -1312,7 +1510,9 @@
           "chars": 813,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-01.json",
+          "words": 397
         },
         {
           "key": "ch8-02",
@@ -1323,7 +1523,9 @@
           "chars": 885,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-02.json",
+          "words": 437
         },
         {
           "key": "ch8-03",
@@ -1334,7 +1536,9 @@
           "chars": 939,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-03.json",
+          "words": 429
         },
         {
           "key": "ch8-04",
@@ -1345,7 +1549,9 @@
           "chars": 792,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-04.json",
+          "words": 382
         },
         {
           "key": "ch8-05",
@@ -1356,7 +1562,9 @@
           "chars": 833,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-05.json",
+          "words": 404
         },
         {
           "key": "ch8-06",
@@ -1367,7 +1575,9 @@
           "chars": 849,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-06.json",
+          "words": 417
         },
         {
           "key": "ch8-07",
@@ -1378,7 +1588,9 @@
           "chars": 860,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-07.json",
+          "words": 396
         },
         {
           "key": "ch8-08",
@@ -1389,7 +1601,9 @@
           "chars": 812,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-08.json",
+          "words": 394
         }
       ]
     },
@@ -1406,7 +1620,9 @@
           "chars": 848,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-01.json",
+          "words": 421
         },
         {
           "key": "ch9-02",
@@ -1417,7 +1633,9 @@
           "chars": 809,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-02.json",
+          "words": 383
         },
         {
           "key": "ch9-03",
@@ -1428,7 +1646,9 @@
           "chars": 842,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-03.json",
+          "words": 406
         },
         {
           "key": "ch9-04",
@@ -1439,7 +1659,9 @@
           "chars": 846,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-04.json",
+          "words": 407
         },
         {
           "key": "ch9-05",
@@ -1450,7 +1672,9 @@
           "chars": 857,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-05.json",
+          "words": 441
         },
         {
           "key": "ch9-06",
@@ -1461,7 +1685,9 @@
           "chars": 812,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-06.json",
+          "words": 391
         },
         {
           "key": "ch9-07",
@@ -1472,7 +1698,9 @@
           "chars": 919,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-07.json",
+          "words": 404
         },
         {
           "key": "ch9-08",
@@ -1483,7 +1711,9 @@
           "chars": 875,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-08.json",
+          "words": 443
         }
       ]
     },
@@ -1500,7 +1730,9 @@
           "chars": 807,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-01.json",
+          "words": 398
         },
         {
           "key": "ch10-02",
@@ -1511,7 +1743,9 @@
           "chars": 725,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-02.json",
+          "words": 354
         },
         {
           "key": "ch10-03",
@@ -1522,7 +1756,9 @@
           "chars": 674,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-03.json",
+          "words": 362
         },
         {
           "key": "ch10-04",
@@ -1533,7 +1769,9 @@
           "chars": 698,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-04.json",
+          "words": 370
         },
         {
           "key": "ch10-05",
@@ -1544,7 +1782,9 @@
           "chars": 681,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-05.json",
+          "words": 360
         },
         {
           "key": "ch10-06",
@@ -1555,7 +1795,9 @@
           "chars": 723,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-06.json",
+          "words": 358
         },
         {
           "key": "ch10-07",
@@ -1566,7 +1808,9 @@
           "chars": 724,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-07.json",
+          "words": 365
         },
         {
           "key": "ch10-08",
@@ -1577,7 +1821,9 @@
           "chars": 786,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-08.json",
+          "words": 403
         }
       ]
     },
@@ -1594,7 +1840,9 @@
           "chars": 722,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-01.json",
+          "words": 383
         },
         {
           "key": "ch11-02",
@@ -1605,7 +1853,9 @@
           "chars": 724,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-02.json",
+          "words": 367
         },
         {
           "key": "ch11-03",
@@ -1616,7 +1866,9 @@
           "chars": 741,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-03.json",
+          "words": 389
         },
         {
           "key": "ch11-04",
@@ -1627,7 +1879,9 @@
           "chars": 767,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-04.json",
+          "words": 409
         },
         {
           "key": "ch11-05",
@@ -1638,7 +1892,9 @@
           "chars": 784,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-05.json",
+          "words": 396
         },
         {
           "key": "ch11-06",
@@ -1649,7 +1905,9 @@
           "chars": 736,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-06.json",
+          "words": 370
         },
         {
           "key": "ch11-07",
@@ -1660,7 +1918,9 @@
           "chars": 749,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-07.json",
+          "words": 389
         },
         {
           "key": "ch11-08",
@@ -1671,7 +1931,9 @@
           "chars": 773,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-08.json",
+          "words": 378
         }
       ]
     },
@@ -1688,7 +1950,9 @@
           "chars": 893,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-01.json",
+          "words": 450
         },
         {
           "key": "ch12-02",
@@ -1699,7 +1963,9 @@
           "chars": 855,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-02.json",
+          "words": 410
         },
         {
           "key": "ch12-03",
@@ -1710,7 +1976,9 @@
           "chars": 878,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-03.json",
+          "words": 447
         },
         {
           "key": "ch12-04",
@@ -1721,7 +1989,9 @@
           "chars": 824,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-04.json",
+          "words": 399
         },
         {
           "key": "ch12-05",
@@ -1732,7 +2002,9 @@
           "chars": 911,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-05.json",
+          "words": 412
         },
         {
           "key": "ch12-06",
@@ -1743,7 +2015,9 @@
           "chars": 991,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-06.json",
+          "words": 458
         },
         {
           "key": "ch12-07",
@@ -1754,7 +2028,9 @@
           "chars": 925,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-07.json",
+          "words": 424
         },
         {
           "key": "ch12-08",
@@ -1765,7 +2041,9 @@
           "chars": 793,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-08.json",
+          "words": 396
         }
       ]
     }
