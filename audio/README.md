@@ -9,6 +9,7 @@
 - 分頁與清單鍵的對應寫在 `window.FTJ_AUDIO_MANIFEST.sheetIndex`，播放器按分頁索引自動解析，因此不需要在 `<section>` 加 `data-audio-key`。
 - **音頻由 edge-tts 合成（呼叫 Microsoft Edge 線上 TTS 端點），僅供個人非商業使用**；該端點非微軟對外授權的 Azure 服務，若日後要商業使用或公開分發，建議改用 Azure AI Speech `zh-HK-HiuMaanNeural` 重新生成。
 - 未配置音頻的分段仍顯示「暫無廣東話音頻」；不會 fallback 普通話或 TTS。
+- **2026-12-31（DAY 08，`sheets[10]`）暫未配音**：該頁刻意不設 `sheetIndex` 映射（10 留空），播放器顯示「暫無廣東話音頻」；要補做時，先 `python3 audio/extract_all.py` 讓它成為新頁面鍵（例如 `day08`），再 `generate_tts.py` 生成，之後 `sheetIndex` 會自動由 `extract_all.py` 的 `PAGES` 產生。
 
 ### 已生成音頻清單（2026-12-31）
 
