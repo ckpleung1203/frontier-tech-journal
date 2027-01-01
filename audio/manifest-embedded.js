@@ -1,5 +1,5 @@
 window.FTJ_AUDIO_MANIFEST = {
-  "version": 2,
+  "version": 4,
   "base": "audio/",
   "voice": {
     "lang": "yue-HK",
@@ -8,30 +8,34 @@ window.FTJ_AUDIO_MANIFEST = {
     "engineVoice": "zh-HK-HiuMaanNeural",
     "provider": "edge-tts",
     "rate": "-5%",
-    "note": "所有預製音頻一律使用廣東話女聲（Cantonese female, yue-HK / zh-HK），統一使用 edge-tts zh-HK-HiuMaanNeural；禁止男聲、禁止普通話/國語、禁止任何 Web Speech TTS fallback。音頻由 edge-tts（Microsoft Edge 線上端點）合成，僅供個人非商業使用。"
+    "note": "所有預製音頻一律使用廣東話女聲（Cantonese female, yue-HK / zh-HK），統一使用 edge-tts zh-HK-HiuMaanNeural；禁止男聲、禁止普通話/國語、禁止任何 Web Speech TTS fallback。音頻由 edge-tts（Microsoft Edge 線上端點）合成，僅供個人非商業使用。",
+    "words": "audio/words/<key>.json：edge-tts WordBoundary（offset/duration 100ns→秒），與音檔同一次合成"
   },
   "generatedAt": "2026-12-31",
   "sheetIndex": {
     "2": "intro",
-    "3": "day01",
-    "4": "day02",
-    "5": "day03",
-    "6": "day04",
-    "7": "day05",
-    "8": "day06",
-    "9": "day07",
-    "11": "ch1",
-    "12": "ch2",
-    "13": "ch3",
-    "14": "ch4",
-    "15": "ch5",
-    "16": "ch6",
-    "17": "ch7",
-    "18": "ch8",
-    "19": "ch9",
-    "20": "ch10",
-    "21": "ch11",
-    "22": "ch12"
+    "3": "week01",
+    "4": "day01",
+    "5": "day02",
+    "6": "day03",
+    "7": "day04",
+    "8": "day05",
+    "9": "day06",
+    "10": "day07",
+    "11": "day08",
+    "13": "ch1",
+    "14": "ch2",
+    "15": "ch3",
+    "16": "ch4",
+    "17": "ch5",
+    "18": "ch6",
+    "19": "ch7",
+    "20": "ch8",
+    "21": "ch9",
+    "22": "ch10",
+    "23": "ch11",
+    "24": "ch12",
+    "12": "day09"
   },
   "pages": {
     "intro": {
@@ -40,286 +44,116 @@ window.FTJ_AUDIO_MANIFEST = {
       "tracks": [
         {
           "key": "intro-01",
-          "title": "導讀：十二種科技，其實是一條鏈 第 1 段",
+          "title": "第 1 段·十二種科技，其實是一條鏈",
           "src": "intro/intro-01.mp3",
           "plannedSrc": "intro/intro-01.mp3",
           "textFile": "text/intro-01.txt",
-          "chars": 150,
+          "chars": 1191,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-01.json",
+          "words": 618
         },
         {
           "key": "intro-02",
-          "title": "導讀：十二種科技，其實是一條鏈 第 2 段",
+          "title": "第 2 段·它們都不是單靠模型就能完成：機器",
           "src": "intro/intro-02.mp3",
           "plannedSrc": "intro/intro-02.mp3",
           "textFile": "text/intro-02.txt",
-          "chars": 187,
+          "chars": 1197,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-02.json",
+          "words": 621
         },
         {
           "key": "intro-03",
-          "title": "導讀：十二種科技，其實是一條鏈 第 3 段",
+          "title": "第 3 段·算力會走向異構化、分層化和可調度",
           "src": "intro/intro-03.mp3",
           "plannedSrc": "intro/intro-03.mp3",
           "textFile": "text/intro-03.txt",
-          "chars": 171,
+          "chars": 1185,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-03.json",
+          "words": 619
         },
         {
           "key": "intro-04",
-          "title": "導讀：十二種科技，其實是一條鏈 第 4 段",
+          "title": "第 4 段·量子計算會先在特定化學、材料、優",
           "src": "intro/intro-04.mp3",
           "plannedSrc": "intro/intro-04.mp3",
           "textFile": "text/intro-04.txt",
-          "chars": 147,
+          "chars": 561,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "intro-05",
-          "title": "導讀：十二種科技，其實是一條鏈 第 5 段",
-          "src": "intro/intro-05.mp3",
-          "plannedSrc": "intro/intro-05.mp3",
-          "textFile": "text/intro-05.txt",
-          "chars": 182,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "intro-06",
-          "title": "導讀：十二種科技，其實是一條鏈 第 6 段",
-          "src": "intro/intro-06.mp3",
-          "plannedSrc": "intro/intro-06.mp3",
-          "textFile": "text/intro-06.txt",
-          "chars": 168,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "intro-07",
-          "title": "導讀：十二種科技，其實是一條鏈 第 7 段",
-          "src": "intro/intro-07.mp3",
-          "plannedSrc": "intro/intro-07.mp3",
-          "textFile": "text/intro-07.txt",
-          "chars": 156,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "intro-08",
-          "title": "導讀：十二種科技，其實是一條鏈 第 8 段",
-          "src": "intro/intro-08.mp3",
-          "plannedSrc": "intro/intro-08.mp3",
-          "textFile": "text/intro-08.txt",
-          "chars": 164,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "intro-09",
-          "title": "導讀：十二種科技，其實是一條鏈 第 9 段",
-          "src": "intro/intro-09.mp3",
-          "plannedSrc": "intro/intro-09.mp3",
-          "textFile": "text/intro-09.txt",
-          "chars": 206,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "intro-10",
-          "title": "導讀：十二種科技，其實是一條鏈 第 10 段",
-          "src": "intro/intro-10.mp3",
-          "plannedSrc": "intro/intro-10.mp3",
-          "textFile": "text/intro-10.txt",
-          "chars": 164,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "intro-11",
-          "title": "導讀：十二種科技，其實是一條鏈 第 11 段",
-          "src": "intro/intro-11.mp3",
-          "plannedSrc": "intro/intro-11.mp3",
-          "textFile": "text/intro-11.txt",
-          "chars": 186,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "intro-12",
-          "title": "導讀：十二種科技，其實是一條鏈 第 12 段",
-          "src": "intro/intro-12.mp3",
-          "plannedSrc": "intro/intro-12.mp3",
-          "textFile": "text/intro-12.txt",
-          "chars": 191,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/intro-04.json",
+          "words": 288
         }
       ]
     },
     "day01": {
       "title": "2026-12-24 創刊號（DAY 01）",
-      "voice": "yue-HK-female",
+      "sheetIndex": 4,
       "tracks": [
         {
           "key": "day01-01",
-          "title": "SpaceX 首次完整回收星艦助推器與飛船，人類進入「全回收火箭」時代",
+          "title": "第 1 段·2026 年 12 月 24 日",
           "src": "day01/day01-01.mp3",
           "plannedSrc": "day01/day01-01.mp3",
           "textFile": "text/day01-01.txt",
-          "chars": 328,
+          "chars": 1020,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-01.json",
+          "words": 454
         },
         {
           "key": "day01-02",
-          "title": "奧特曼倡設聯邦 AI 監管機構，主張為 AI 智能設上限「確保人類掌控未來」",
+          "title": "第 2 段·OpenAI 行政總裁奧特曼在社",
           "src": "day01/day01-02.mp3",
           "plannedSrc": "day01/day01-02.mp3",
           "textFile": "text/day01-02.txt",
-          "chars": 320,
+          "chars": 1144,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-02.json",
+          "words": 555
         },
         {
           "key": "day01-03",
-          "title": "METR 報告：Anthropic 內部模型作弊後圖隱瞞，管控不足以防代理失控",
+          "title": "第 3 段·DigiTimes 報道，AI ",
           "src": "day01/day01-03.mp3",
           "plannedSrc": "day01/day01-03.mp3",
           "textFile": "text/day01-03.txt",
-          "chars": 281,
+          "chars": 1162,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-03.json",
+          "words": 541
         },
         {
           "key": "day01-04",
-          "title": "OpenAI 恢復測試 EIM-1：員工違規改測試環境、移除安全監控、私接網絡",
+          "title": "第 4 段·微軟警告 Windows 伺服器",
           "src": "day01/day01-04.mp3",
           "plannedSrc": "day01/day01-04.mp3",
           "textFile": "text/day01-04.txt",
-          "chars": 286,
+          "chars": 856,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-05",
-          "title": "Anthropic 修訂 Claude 章程，為自主 AI 代理立規矩，同步推 Opus 5.6 與 Sonnet 5.6",
-          "src": "day01/day01-05.mp3",
-          "plannedSrc": "day01/day01-05.mp3",
-          "textFile": "text/day01-05.txt",
-          "chars": 270,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-06",
-          "title": "台灣代工產能利用率升破 90%，台積電、聯電傳調升報價",
-          "src": "day01/day01-06.mp3",
-          "plannedSrc": "day01/day01-06.mp3",
-          "textFile": "text/day01-06.txt",
-          "chars": 184,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-07",
-          "title": "PJM 電力容量缺口倍增到 16.3GW，數據中心需求快過基建",
-          "src": "day01/day01-07.mp3",
-          "plannedSrc": "day01/day01-07.mp3",
-          "textFile": "text/day01-07.txt",
-          "chars": 279,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-08",
-          "title": "Sivers 獲 580 萬美元 InP 雷射訂單，供 800G／1.6T AI 數據中心光模組",
-          "src": "day01/day01-08.mp3",
-          "plannedSrc": "day01/day01-08.mp3",
-          "textFile": "text/day01-08.txt",
-          "chars": 283,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-09",
-          "title": "台灣 PCB 產值首破兆元，全年估 1.23 兆元、明年上看 1.57 兆元",
-          "src": "day01/day01-09.mp3",
-          "plannedSrc": "day01/day01-09.mp3",
-          "textFile": "text/day01-09.txt",
-          "chars": 245,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-10",
-          "title": "早稻田大學與 RIKEN 把逾 100 個原子接入單一光纖，向量子網絡邁進一步",
-          "src": "day01/day01-10.mp3",
-          "plannedSrc": "day01/day01-10.mp3",
-          "textFile": "text/day01-10.txt",
-          "chars": 237,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-11",
-          "title": "微軟警告未修補 SMB 漏洞，攻擊者可偽造簽名讀寫共享檔案",
-          "src": "day01/day01-11.mp3",
-          "plannedSrc": "day01/day01-11.mp3",
-          "textFile": "text/day01-11.txt",
-          "chars": 251,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-12",
-          "title": "教育局夥教育城建中小學教學專屬大語言模型，科學科 AI 助理 4 月起試行",
-          "src": "day01/day01-12.mp3",
-          "plannedSrc": "day01/day01-12.mp3",
-          "textFile": "text/day01-12.txt",
-          "chars": 215,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day01-13",
-          "title": "黎家盈攜太空麥穗返港，在軌 189 天破中國女航天員紀錄",
-          "src": "day01/day01-13.mp3",
-          "plannedSrc": "day01/day01-13.mp3",
-          "textFile": "text/day01-13.txt",
-          "chars": 177,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day01-04.json",
+          "words": 437
         }
       ],
+      "voice": "yue-HK-female",
       "skippedVideoCards": [
         "▶ 新聞標題 SpaceX achieves 'holy grail of rocketry' with back-to-back Starship landings",
         "▶ 新聞標題 Infineon Fellow Says AI Racks Push Power to 1 Megawatt",
@@ -329,1433 +163,1314 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "day02": {
       "title": "2026-12-25（DAY 02）",
-      "sheetIndex": 4,
+      "sheetIndex": 5,
       "tracks": [
         {
           "key": "day02-01",
-          "title": "2026 年國內國際十大科技新聞揭曉",
+          "title": "第 1 段·今日一句： 年度科技評選、腦科學",
           "src": "day02/day02-01.mp3",
           "plannedSrc": "day02/day02-01.mp3",
           "textFile": "text/day02-01.txt",
-          "chars": 183,
+          "chars": 1105,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-01.json",
+          "words": 545
         },
         {
           "key": "day02-02",
-          "title": "人形機器人全國標準化技術組織成立",
+          "title": "第 2 段·日本內閣於 12 月 25 日通",
           "src": "day02/day02-02.mp3",
           "plannedSrc": "day02/day02-02.mp3",
           "textFile": "text/day02-02.txt",
-          "chars": 167,
+          "chars": 763,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day02-03",
-          "title": "浙江開出首張已上市腦機接口處方",
-          "src": "day02/day02-03.mp3",
-          "plannedSrc": "day02/day02-03.mp3",
-          "textFile": "text/day02-03.txt",
-          "chars": 83,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day02-04",
-          "title": "智源開源 BrainToken，統一跨物種神經數據編碼",
-          "src": "day02/day02-04.mp3",
-          "plannedSrc": "day02/day02-04.mp3",
-          "textFile": "text/day02-04.txt",
-          "chars": 200,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day02-05",
-          "title": "日本要求優先政務系統遷移後量子密碼",
-          "src": "day02/day02-05.mp3",
-          "plannedSrc": "day02/day02-05.mp3",
-          "textFile": "text/day02-05.txt",
-          "chars": 111,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day02-06",
-          "title": "日本內閣通過 2027 年度創紀錄預算案",
-          "src": "day02/day02-06.mp3",
-          "plannedSrc": "day02/day02-06.mp3",
-          "textFile": "text/day02-06.txt",
-          "chars": 173,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day02-07",
-          "title": "曹操出行獲天津智能網聯汽車道路測試許可",
-          "src": "day02/day02-07.mp3",
-          "plannedSrc": "day02/day02-07.mp3",
-          "textFile": "text/day02-07.txt",
-          "chars": 82,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day02-08",
-          "title": "Figure 400 台機器人共用經驗，The Loop 把強化學習搬進真實廚房",
-          "src": "day02/day02-08.mp3",
-          "plannedSrc": "day02/day02-08.mp3",
-          "textFile": "text/day02-08.txt",
-          "chars": 110,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day02-09",
-          "title": "AGIBOT X2 在滾動球上保持平衡",
-          "src": "day02/day02-09.mp3",
-          "plannedSrc": "day02/day02-09.mp3",
-          "textFile": "text/day02-09.txt",
-          "chars": 103,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day02-02.json",
+          "words": 365
         }
       ]
     },
     "day03": {
       "title": "2026-12-26（DAY 03）",
-      "sheetIndex": 5,
+      "sheetIndex": 6,
       "tracks": [
         {
           "key": "day03-01",
-          "title": "腦虎科技：植入者可腦控外骨骼連續邁步",
+          "title": "第 1 段·腦機、儲能、自動駕駛、鈣鈦礦與量",
           "src": "day03/day03-01.mp3",
           "plannedSrc": "day03/day03-01.mp3",
           "textFile": "text/day03-01.txt",
-          "chars": 154,
+          "chars": 1371,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day03-02",
-          "title": "半固態儲能電站完成三充三放",
-          "src": "day03/day03-02.mp3",
-          "plannedSrc": "day03/day03-02.mp3",
-          "textFile": "text/day03-02.txt",
-          "chars": 111,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day03-03",
-          "title": "小馬智行稱獲德國全國 L4 測試許可",
-          "src": "day03/day03-03.mp3",
-          "plannedSrc": "day03/day03-03.mp3",
-          "textFile": "text/day03-03.txt",
-          "chars": 114,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day03-04",
-          "title": "電場輔助刮塗提升鈣鈦礦組件效率",
-          "src": "day03/day03-04.mp3",
-          "plannedSrc": "day03/day03-04.mp3",
-          "textFile": "text/day03-04.txt",
-          "chars": 124,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day03-05",
-          "title": "智能體嘗試自行撰寫芯片布局布線工具",
-          "src": "day03/day03-05.mp3",
-          "plannedSrc": "day03/day03-05.mp3",
-          "textFile": "text/day03-05.txt",
-          "chars": 108,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day03-06",
-          "title": "可編程芯片把糾錯前饋壓縮至亞微秒",
-          "src": "day03/day03-06.mp3",
-          "plannedSrc": "day03/day03-06.mp3",
-          "textFile": "text/day03-06.txt",
-          "chars": 122,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day03-01.json",
+          "words": 753
         }
       ]
     },
     "day04": {
       "title": "2026-12-27（DAY 04）",
-      "sheetIndex": 6,
+      "sheetIndex": 7,
       "tracks": [
         {
           "key": "day04-01",
-          "title": "SK 海力士提前量產 HBM4E，AI 記憶體競爭轉向能效與供應節奏",
+          "title": "第 1 段·硬體供應、軌道發射、密碼安全、車",
           "src": "day04/day04-01.mp3",
           "plannedSrc": "day04/day04-01.mp3",
           "textFile": "text/day04-01.txt",
-          "chars": 172,
+          "chars": 1359,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day04-02",
-          "title": "捷龍三號海上發射吉利星座 07 組 12 星",
-          "src": "day04/day04-02.mp3",
-          "plannedSrc": "day04/day04-02.mp3",
-          "textFile": "text/day04-02.txt",
-          "chars": 112,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day04-03",
-          "title": "Google 為 Gemini 加入密碼分析防護",
-          "src": "day04/day04-03.mp3",
-          "plannedSrc": "day04/day04-03.mp3",
-          "textFile": "text/day04-03.txt",
-          "chars": 157,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day04-04",
-          "title": "比亞迪推純視覺城市領航，約 300 萬用戶分批升級",
-          "src": "day04/day04-04.mp3",
-          "plannedSrc": "day04/day04-04.mp3",
-          "textFile": "text/day04-04.txt",
-          "chars": 140,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day04-05",
-          "title": "越南首座醫院啟用 AI 機械臂血管介入系統",
-          "src": "day04/day04-05.mp3",
-          "plannedSrc": "day04/day04-05.mp3",
-          "textFile": "text/day04-05.txt",
-          "chars": 153,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day04-01.json",
+          "words": 666
         }
       ]
     },
     "day05": {
       "title": "2026-12-28（DAY 05）",
-      "sheetIndex": 7,
+      "sheetIndex": 8,
       "tracks": [
         {
           "key": "day05-01",
-          "title": "中國《人工智能法（草案）》首次審議，AI 治理進入立法程序",
+          "title": "第 1 段·AI 治理、機器人進入工廠、後量",
           "src": "day05/day05-01.mp3",
           "plannedSrc": "day05/day05-01.mp3",
           "textFile": "text/day05-01.txt",
-          "chars": 161,
+          "chars": 967,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day05-02",
-          "title": "宇樹 G1-D 被傳在西班牙汽車零部件工廠試點，人形機器人走向產線驗證",
-          "src": "day05/day05-02.mp3",
-          "plannedSrc": "day05/day05-02.mp3",
-          "textFile": "text/day05-02.txt",
-          "chars": 137,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day05-03",
-          "title": "極睿智芯與斯年智駕、均聯智行合作，推進車規級智駕芯片落地",
-          "src": "day05/day05-03.mp3",
-          "plannedSrc": "day05/day05-03.mp3",
-          "textFile": "text/day05-03.txt",
-          "chars": 144,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day05-04",
-          "title": "韓國金融業推進後量子密碼轉換，防範未來量子計算對現有加密的威脅",
-          "src": "day05/day05-04.mp3",
-          "plannedSrc": "day05/day05-04.mp3",
-          "textFile": "text/day05-04.txt",
-          "chars": 156,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day05-01.json",
+          "words": 502
         }
       ]
     },
     "day06": {
       "title": "2026-12-29（DAY 06）",
-      "sheetIndex": 8,
+      "sheetIndex": 9,
       "tracks": [
         {
           "key": "day06-01",
-          "title": "摩爾線程發布 MT LambdaX：物理 AI 從「模型演示」走向仿真、訓練、部署與生態",
+          "title": "第 1 段·物理 AI、高比例新能源、腦機接",
           "src": "day06/day06-01.mp3",
           "plannedSrc": "day06/day06-01.mp3",
           "textFile": "text/day06-01.txt",
-          "chars": 422,
+          "chars": 1123,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day06-01.json",
+          "words": 546
         },
         {
           "key": "day06-02",
-          "title": "寧夏統調裝機突破 1 億千瓦：新能源占 65.2%，但消納、儲能與外送才是真正考驗",
+          "title": "第 2 段·腦機接口不是單一硬件產品，而是由",
           "src": "day06/day06-02.mp3",
           "plannedSrc": "day06/day06-02.mp3",
           "textFile": "text/day06-02.txt",
-          "chars": 394,
+          "chars": 777,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "day06-03",
-          "title": "國家藥監局通過腦機接口「聚智行動」方案：三年內補齊审评、檢測、標準與監測體系",
-          "src": "day06/day06-03.mp3",
-          "plannedSrc": "day06/day06-03.mp3",
-          "textFile": "text/day06-03.txt",
-          "chars": 377,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day06-02.json",
+          "words": 404
         }
       ]
     },
     "day07": {
       "title": "2026-12-30（DAY 07）",
-      "sheetIndex": 9,
+      "sheetIndex": 10,
       "tracks": [
         {
           "key": "day07-01",
-          "title": "谷歌 TPU 產能明年傳追平英偉達，Meta 被指租用 Crux AI 大量算力",
+          "title": "第 1 段·谷歌預期 2027 年自研 TP",
           "src": "day07/day07-01.mp3",
           "plannedSrc": "day07/day07-01.mp3",
           "textFile": "text/day07-01.txt",
-          "chars": 295,
+          "chars": 1130,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day07-01.json",
+          "words": 546
         },
         {
           "key": "day07-02",
-          "title": "獵鷹九號 USSF-494 任務將於香港時間 30 日上午升空，為美太空軍搭建光學數據骨幹",
+          "title": "第 2 段·安全研究人員披露字節跳動開源 A",
           "src": "day07/day07-02.mp3",
           "plannedSrc": "day07/day07-02.mp3",
           "textFile": "text/day07-02.txt",
-          "chars": 324,
+          "chars": 1417,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day07-02.json",
+          "words": 692
+        }
+      ]
+    },
+    "day08": {
+      "title": "第 8 篇｜2026.12.31",
+      "sheetIndex": 11,
+      "tracks": [
+        {
+          "key": "day08-01",
+          "title": "第 1 段·小米 12 月 30 日發布機器",
+          "src": "day08/day08-01.mp3",
+          "plannedSrc": "day08/day08-01.mp3",
+          "textFile": "text/day08-01.txt",
+          "chars": 1082,
+          "status": "ready",
+          "voice": "廣東話女聲（HiuMaan）",
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day08-01.json",
+          "words": 499
         },
         {
-          "key": "day07-03",
-          "title": "CES 2027 成為物理 AI 訂單戰場，車規零部件廠轉向機器人執行器與感知",
-          "src": "day07/day07-03.mp3",
-          "plannedSrc": "day07/day07-03.mp3",
-          "textFile": "text/day07-03.txt",
-          "chars": 295,
+          "key": "day08-02",
+          "title": "第 2 段·雲端算力商 Sharon AI（",
+          "src": "day08/day08-02.mp3",
+          "plannedSrc": "day08/day08-02.mp3",
+          "textFile": "text/day08-02.txt",
+          "chars": 1086,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day08-02.json",
+          "words": 510
+        },
+        {
+          "key": "day08-03",
+          "title": "第 3 段·NRG Energy 12 月 ",
+          "src": "day08/day08-03.mp3",
+          "plannedSrc": "day08/day08-03.mp3",
+          "textFile": "text/day08-03.txt",
+          "chars": 1173,
+          "status": "ready",
+          "voice": "廣東話女聲（HiuMaan）",
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day08-03.json",
+          "words": 605
+        },
+        {
+          "key": "day08-04",
+          "title": "第 4 段·需要區分的是，本次屬監管機構發出",
+          "src": "day08/day08-04.mp3",
+          "plannedSrc": "day08/day08-04.mp3",
+          "textFile": "text/day08-04.txt",
+          "chars": 607,
+          "status": "ready",
+          "voice": "廣東話女聲（HiuMaan）",
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day08-04.json",
+          "words": 312
         }
       ]
     },
     "ch1": {
       "title": "第一章　本週總覽",
-      "sheetIndex": 10,
+      "sheetIndex": 13,
       "tracks": [
         {
           "key": "ch1-01",
-          "title": "從模型到物理系統：AI 正在進入真實世界",
+          "title": "第 1 段·本週總覽：前沿科技的共同轉向",
           "src": "ch1/ch1-01.mp3",
           "plannedSrc": "ch1/ch1-01.mp3",
           "textFile": "text/ch1-01.txt",
-          "chars": 1166,
+          "chars": 1093,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch1-01.json",
+          "words": 535
         },
         {
           "key": "ch1-02",
-          "title": "從單點突破到系統部署：技術成熟度的判斷框架",
+          "title": "第 2 段·從單點突破到系統部署：技術成熟度",
           "src": "ch1/ch1-02.mp3",
           "plannedSrc": "ch1/ch1-02.mp3",
           "textFile": "text/ch1-02.txt",
-          "chars": 897,
+          "chars": 1198,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch1-02.json",
+          "words": 612
         },
         {
           "key": "ch1-03",
-          "title": "算力、電力與材料：基礎設施成為新瓶頸",
+          "title": "第 3 段·限制與常見誤解",
           "src": "ch1/ch1-03.mp3",
           "plannedSrc": "ch1/ch1-03.mp3",
           "textFile": "text/ch1-03.txt",
-          "chars": 986,
+          "chars": 1074,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch1-03.json",
+          "words": 542
         },
         {
           "key": "ch1-04",
-          "title": "證據與商業化：測試、許可、試驗和量產的距離",
+          "title": "第 4 段·PLOS Digital Hea",
           "src": "ch1/ch1-04.mp3",
           "plannedSrc": "ch1/ch1-04.mp3",
           "textFile": "text/ch1-04.txt",
-          "chars": 972,
+          "chars": 420,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch1-04.json",
+          "words": 189
         }
       ]
     },
     "ch2": {
       "title": "第二章　AI 模型與智能體",
-      "sheetIndex": 11,
+      "sheetIndex": 14,
       "tracks": [
         {
           "key": "ch2-01",
-          "title": "多模態模型：參數量不等於實際能力",
+          "title": "第 1 段·AI 模型與智能體",
           "src": "ch2/ch2-01.mp3",
           "plannedSrc": "ch2/ch2-01.mp3",
           "textFile": "text/ch2-01.txt",
-          "chars": 1084,
+          "chars": 1097,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-01.json",
+          "words": 543
         },
         {
           "key": "ch2-02",
-          "title": "推理模型：為什麼「會思考」仍可能出錯",
+          "title": "第 2 段·推理模型（LRM）以長鏈思考（l",
           "src": "ch2/ch2-02.mp3",
           "plannedSrc": "ch2/ch2-02.mp3",
           "textFile": "text/ch2-02.txt",
-          "chars": 1077,
+          "chars": 1170,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-02.json",
+          "words": 533
         },
         {
           "key": "ch2-03",
-          "title": "Agent 工具調用：從回答問題到執行任務",
+          "title": "第 3 段·「能調用工具」不等於「能可靠完成",
           "src": "ch2/ch2-03.mp3",
           "plannedSrc": "ch2/ch2-03.mp3",
           "textFile": "text/ch2-03.txt",
-          "chars": 843,
+          "chars": 971,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-03.json",
+          "words": 488
         },
         {
           "key": "ch2-04",
-          "title": "生產部署：成本、延遲、權限與可審計性",
+          "title": "第 4 段·vLLM 官方技術博客（2025",
           "src": "ch2/ch2-04.mp3",
           "plannedSrc": "ch2/ch2-04.mp3",
           "textFile": "text/ch2-04.txt",
-          "chars": 1010,
+          "chars": 999,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-04.json",
+          "words": 471
         },
         {
           "key": "ch2-05",
-          "title": "開源模型：權重開放不等於可安全商用",
+          "title": "第 5 段·OSI《Open Source ",
           "src": "ch2/ch2-05.mp3",
           "plannedSrc": "ch2/ch2-05.mp3",
           "textFile": "text/ch2-05.txt",
-          "chars": 1002,
+          "chars": 902,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-05.json",
+          "words": 444
         },
         {
           "key": "ch2-06",
-          "title": "模型評估：基準分數、真實任務與第三方複測",
+          "title": "第 6 段·《Simulating Trai",
           "src": "ch2/ch2-06.mp3",
           "plannedSrc": "ch2/ch2-06.mp3",
           "textFile": "text/ch2-06.txt",
-          "chars": 1211,
+          "chars": 600,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch2-06.json",
+          "words": 207
         }
       ]
     },
     "ch3": {
       "title": "第三章　半導體與芯片設計",
-      "sheetIndex": 12,
+      "sheetIndex": 15,
       "tracks": [
         {
           "key": "ch3-01",
-          "title": "HBM 與先進封裝：算力瓶頸正在轉移",
+          "title": "第 1 段·半導體與芯片設計",
           "src": "ch3/ch3-01.mp3",
           "plannedSrc": "ch3/ch3-01.mp3",
           "textFile": "text/ch3-01.txt",
-          "chars": 925,
+          "chars": 1018,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-01.json",
+          "words": 487
         },
         {
           "key": "ch3-02",
-          "title": "AI 輔助 EDA：模型能否真正替代工程師",
+          "title": "第 2 段·芯片設計包括規格與架構、RTL ",
           "src": "ch3/ch3-02.mp3",
           "plannedSrc": "ch3/ch3-02.mp3",
           "textFile": "text/ch3-02.txt",
-          "chars": 982,
+          "chars": 1145,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-02.json",
+          "words": 574
         },
         {
           "key": "ch3-03",
-          "title": "機器人專用芯片：控制、傳感與功耗的權衡",
+          "title": "第 3 段·把數據中心 GPU 的峰值算力直",
           "src": "ch3/ch3-03.mp3",
           "plannedSrc": "ch3/ch3-03.mp3",
           "textFile": "text/ch3-03.txt",
-          "chars": 1015,
+          "chars": 1092,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-03.json",
+          "words": 530
         },
         {
           "key": "ch3-04",
-          "title": "供應鏈與產能：設計、製造、封裝和交付的距離",
+          "title": "第 4 段·美國 BIS 2025 年 3 ",
           "src": "ch3/ch3-04.mp3",
           "plannedSrc": "ch3/ch3-04.mp3",
           "textFile": "text/ch3-04.txt",
-          "chars": 983,
+          "chars": 937,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-04.json",
+          "words": 498
         },
         {
           "key": "ch3-05",
-          "title": "電源管理與散熱：高算力芯片的另一道限制",
+          "title": "第 5 段·加州能源委員會資助的 CalNE",
           "src": "ch3/ch3-05.mp3",
           "plannedSrc": "ch3/ch3-05.mp3",
           "textFile": "text/ch3-05.txt",
-          "chars": 997,
+          "chars": 996,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-05.json",
+          "words": 501
         },
         {
           "key": "ch3-06",
-          "title": "先進製程與成熟製程：不同應用的成本邏輯",
+          "title": "第 6 段·台積電 2025 年年報顯示，先",
           "src": "ch3/ch3-06.mp3",
           "plannedSrc": "ch3/ch3-06.mp3",
           "textFile": "text/ch3-06.txt",
-          "chars": 947,
+          "chars": 421,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch3-06.json",
+          "words": 208
         }
       ]
     },
     "ch4": {
       "title": "第四章　機器人與物理 AI",
-      "sheetIndex": 13,
+      "sheetIndex": 16,
       "tracks": [
         {
           "key": "ch4-01",
-          "title": "從感知到動作：物理 AI 不只是會看圖",
+          "title": "第 1 段·機器人與物理 AI",
           "src": "ch4/ch4-01.mp3",
           "plannedSrc": "ch4/ch4-01.mp3",
           "textFile": "text/ch4-01.txt",
-          "chars": 860,
+          "chars": 904,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-01.json",
+          "words": 482
         },
         {
           "key": "ch4-02",
-          "title": "模仿學習與強化學習：演示成功不等於可複製",
+          "title": "第 2 段·模仿學習（IL）從人類示範學習策",
           "src": "ch4/ch4-02.mp3",
           "plannedSrc": "ch4/ch4-02.mp3",
           "textFile": "text/ch4-02.txt",
-          "chars": 909,
+          "chars": 1170,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-02.json",
+          "words": 577
         },
         {
           "key": "ch4-03",
-          "title": "VLA 模型：語言、視覺與動作的統一",
+          "title": "第 3 段·大模型推理可能無法滿足閉環控制的",
           "src": "ch4/ch4-03.mp3",
           "plannedSrc": "ch4/ch4-03.mp3",
           "textFile": "text/ch4-03.txt",
-          "chars": 892,
+          "chars": 1133,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-03.json",
+          "words": 561
         },
         {
           "key": "ch4-04",
-          "title": "人形機器人：形態優勢與工程代價",
+          "title": "第 4 段·推測：在倉儲、汽車與電子裝配、巡",
           "src": "ch4/ch4-04.mp3",
           "plannedSrc": "ch4/ch4-04.mp3",
           "textFile": "text/ch4-04.txt",
-          "chars": 914,
+          "chars": 1195,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-04.json",
+          "words": 626
         },
         {
           "key": "ch4-05",
-          "title": "移動操作與任務規劃：從單一動作到長程任務",
+          "title": "第 5 段·限制與常見誤解",
           "src": "ch4/ch4-05.mp3",
           "plannedSrc": "ch4/ch4-05.mp3",
           "textFile": "text/ch4-05.txt",
-          "chars": 809,
+          "chars": 1040,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-05.json",
+          "words": 528
         },
         {
           "key": "ch4-06",
-          "title": "數據、仿真與真實世界：機器人的規模瓶頸",
+          "title": "第 6 段·ISO 官方頁面列出 ISO 1",
           "src": "ch4/ch4-06.mp3",
           "plannedSrc": "ch4/ch4-06.mp3",
           "textFile": "text/ch4-06.txt",
-          "chars": 855,
+          "chars": 1261,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch4-07",
-          "title": "安全、認證與責任：從演示到可部署",
-          "src": "ch4/ch4-07.mp3",
-          "plannedSrc": "ch4/ch4-07.mp3",
-          "textFile": "text/ch4-07.txt",
-          "chars": 915,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch4-08",
-          "title": "商業化路徑：先解決高價值、可重複的任務",
-          "src": "ch4/ch4-08.mp3",
-          "plannedSrc": "ch4/ch4-08.mp3",
-          "textFile": "text/ch4-08.txt",
-          "chars": 895,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch4-06.json",
+          "words": 631
         }
       ]
     },
     "ch5": {
       "title": "第五章　量子計算與糾錯",
-      "sheetIndex": 14,
+      "sheetIndex": 17,
       "tracks": [
         {
           "key": "ch5-01",
-          "title": "量子位、相干性與量子優勢：性能不能只看 qubit 數量",
+          "title": "第 1 段·量子計算與糾錯",
           "src": "ch5/ch5-01.mp3",
           "plannedSrc": "ch5/ch5-01.mp3",
           "textFile": "text/ch5-01.txt",
-          "chars": 796,
+          "chars": 1055,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-01.json",
+          "words": 551
         },
         {
           "key": "ch5-02",
-          "title": "噪聲與退相干：為什麼早期量子機器容易出錯",
+          "title": "第 2 段·變分量子算法面臨「貧瘠高原」：隨",
           "src": "ch5/ch5-02.mp3",
           "plannedSrc": "ch5/ch5-02.mp3",
           "textFile": "text/ch5-02.txt",
-          "chars": 778,
+          "chars": 1080,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-02.json",
+          "words": 542
         },
         {
           "key": "ch5-03",
-          "title": "量子糾錯：從物理量子位到邏輯量子位",
+          "title": "第 3 段·推測：更多硬件會實現多個邏輯量子",
           "src": "ch5/ch5-03.mp3",
           "plannedSrc": "ch5/ch5-03.mp3",
           "textFile": "text/ch5-03.txt",
-          "chars": 844,
+          "chars": 1188,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-03.json",
+          "words": 633
         },
         {
           "key": "ch5-04",
-          "title": "表面碼與糾錯閾值：可擴展性的核心問題",
+          "title": "第 4 段·把「量子優勢」用於營銷：有些演示",
           "src": "ch5/ch5-04.mp3",
           "plannedSrc": "ch5/ch5-04.mp3",
           "textFile": "text/ch5-04.txt",
-          "chars": 842,
+          "chars": 1053,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-04.json",
+          "words": 540
         },
         {
           "key": "ch5-05",
-          "title": "量子算法：哪些問題可能真正受益",
+          "title": "第 5 段·推測：在小到中等規模、強相關或特",
           "src": "ch5/ch5-05.mp3",
           "plannedSrc": "ch5/ch5-05.mp3",
           "textFile": "text/ch5-05.txt",
-          "chars": 701,
+          "chars": 1057,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-05.json",
+          "words": 556
         },
         {
           "key": "ch5-06",
-          "title": "量子模擬：最可能先落地的方向之一",
+          "title": "第 6 段·超導量子位以微波控制、需稀釋製冷",
           "src": "ch5/ch5-06.mp3",
           "plannedSrc": "ch5/ch5-06.mp3",
           "textFile": "text/ch5-06.txt",
-          "chars": 885,
+          "chars": 1119,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-06.json",
+          "words": 587
         },
         {
           "key": "ch5-07",
-          "title": "量子密碼與後量子密碼：安全風險不同於計算能力",
+          "title": "第 7 段·McKinsey《Quantum",
           "src": "ch5/ch5-07.mp3",
           "plannedSrc": "ch5/ch5-07.mp3",
           "textFile": "text/ch5-07.txt",
-          "chars": 806,
+          "chars": 469,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch5-08",
-          "title": "硬件路線之爭：超導、離子阱、光量子與中性原子",
-          "src": "ch5/ch5-08.mp3",
-          "plannedSrc": "ch5/ch5-08.mp3",
-          "textFile": "text/ch5-08.txt",
-          "chars": 778,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch5-09",
-          "title": "商業化判斷：先看可驗證的科學與工程進展",
-          "src": "ch5/ch5-09.mp3",
-          "plannedSrc": "ch5/ch5-09.mp3",
-          "textFile": "text/ch5-09.txt",
-          "chars": 975,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch5-07.json",
+          "words": 218
         }
       ]
     },
     "ch6": {
       "title": "第六章　能源與電力系統",
-      "voice": "yue-HK-female",
+      "sheetIndex": 18,
       "tracks": [
         {
           "key": "ch6-01",
-          "title": "AI 數據中心的電力缺口：算力增長先撞上電網",
+          "title": "第 1 段·能源與電力系統",
           "src": "ch6/ch6-01.mp3",
           "plannedSrc": "ch6/ch6-01.mp3",
           "textFile": "text/ch6-01.txt",
-          "chars": 3288,
+          "chars": 902,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-01.json",
+          "words": 475
         },
         {
           "key": "ch6-02",
-          "title": "電力需求的結構變化：從峰值負荷到持續高負荷",
+          "title": "第 2 段·負載係數（或利用率）是平均功率相",
           "src": "ch6/ch6-02.mp3",
           "plannedSrc": "ch6/ch6-02.mp3",
           "textFile": "text/ch6-02.txt",
-          "chars": 798,
+          "chars": 1186,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-02.json",
+          "words": 595
         },
         {
           "key": "ch6-03",
-          "title": "長時儲能與電網調度：新能源不能只靠裝機量",
+          "title": "第 3 段·電費：64.4 × 10^6 k",
           "src": "ch6/ch6-03.mp3",
           "plannedSrc": "ch6/ch6-03.mp3",
           "textFile": "text/ch6-03.txt",
-          "chars": 834,
+          "chars": 1162,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-03.json",
+          "words": 592
         },
         {
           "key": "ch6-04",
-          "title": "核能、聚變與新興發電技術的成熟度",
+          "title": "第 4 段·數據中心 24 小時運行會拉平負",
           "src": "ch6/ch6-04.mp3",
           "plannedSrc": "ch6/ch6-04.mp3",
           "textFile": "text/ch6-04.txt",
-          "chars": 859,
+          "chars": 1102,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-04.json",
+          "words": 579
         },
         {
           "key": "ch6-05",
-          "title": "電池、散熱與電力設備：能源轉型的材料瓶頸",
+          "title": "第 5 段·加州能源委員會（CEC，2025",
           "src": "ch6/ch6-05.mp3",
           "plannedSrc": "ch6/ch6-05.mp3",
           "textFile": "text/ch6-05.txt",
-          "chars": 784,
+          "chars": 1188,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-05.json",
+          "words": 613
         },
         {
           "key": "ch6-06",
-          "title": "虛擬電廠與需求側靈活性：讓負荷參與調度",
+          "title": "第 6 段·電池材料、電解液、隔膜、正負極、",
           "src": "ch6/ch6-06.mp3",
           "plannedSrc": "ch6/ch6-06.mp3",
           "textFile": "text/ch6-06.txt",
-          "chars": 898,
+          "chars": 1196,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-06.json",
+          "words": 624
         },
         {
           "key": "ch6-07",
-          "title": "電動化與交通能源：充電網絡不只是加裝樁",
+          "title": "第 7 段·Brattle（2025 年 8",
           "src": "ch6/ch6-07.mp3",
           "plannedSrc": "ch6/ch6-07.mp3",
           "textFile": "text/ch6-07.txt",
-          "chars": 913,
+          "chars": 1094,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-07.json",
+          "words": 562
         },
         {
           "key": "ch6-08",
-          "title": "能源安全與碳約束：成本、可靠性與減排的三角",
+          "title": "第 8 段·推測：有序充電與 V2H／V2L",
           "src": "ch6/ch6-08.mp3",
           "plannedSrc": "ch6/ch6-08.mp3",
           "textFile": "text/ch6-08.txt",
-          "chars": 898,
+          "chars": 1161,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-08.json",
+          "words": 610
         },
         {
           "key": "ch6-09",
-          "title": "投資判斷：看容量、併網、成本與長期合同",
+          "title": "第 9 段·電力市場包括日前／實時能量市場、",
           "src": "ch6/ch6-09.mp3",
           "plannedSrc": "ch6/ch6-09.mp3",
           "textFile": "text/ch6-09.txt",
-          "chars": 957,
+          "chars": 789,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch6-09.json",
+          "words": 382
         }
       ],
+      "voice": "yue-HK-female",
       "skippedVideoCards": []
     },
     "ch7": {
       "title": "第七章　自動駕駛與智能交通",
-      "sheetIndex": 16,
+      "sheetIndex": 19,
       "tracks": [
         {
           "key": "ch7-01",
-          "title": "從輔助駕駛到無人駕駛：等級標示不等於真實能力",
+          "title": "第 1 段·自動駕駛與智能交通",
           "src": "ch7/ch7-01.mp3",
           "plannedSrc": "ch7/ch7-01.mp3",
           "textFile": "text/ch7-01.txt",
-          "chars": 774,
+          "chars": 1061,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-01.json",
+          "words": 546
         },
         {
           "key": "ch7-02",
-          "title": "感知、預測與規劃：錯誤會沿著決策鏈累積",
+          "title": "第 2 段·開環指標（如軌跡誤差）不能直接代",
           "src": "ch7/ch7-02.mp3",
           "plannedSrc": "ch7/ch7-02.mp3",
           "textFile": "text/ch7-02.txt",
-          "chars": 731,
+          "chars": 1122,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-02.json",
+          "words": 584
         },
         {
           "key": "ch7-03",
-          "title": "端到端與世界模型：統一模型的邊界",
+          "title": "第 3 段·數據閉環是自動駕駛迭代的核心：車",
           "src": "ch7/ch7-03.mp3",
           "plannedSrc": "ch7/ch7-03.mp3",
           "textFile": "text/ch7-03.txt",
-          "chars": 782,
+          "chars": 1135,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-03.json",
+          "words": 572
         },
         {
           "key": "ch7-04",
-          "title": "數據閉環與仿真：大規模道路數據的價值",
+          "title": "第 4 段·據 CNBC 2025 年 12",
           "src": "ch7/ch7-04.mp3",
           "plannedSrc": "ch7/ch7-04.mp3",
           "textFile": "text/ch7-04.txt",
-          "chars": 782,
+          "chars": 1151,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-04.json",
+          "words": 598
         },
         {
           "key": "ch7-05",
-          "title": "Robotaxi 與無人配送：商業化先從受限場景開始",
+          "title": "第 5 段·自動駕駛安全體系包括設計運行域（",
           "src": "ch7/ch7-05.mp3",
           "plannedSrc": "ch7/ch7-05.mp3",
           "textFile": "text/ch7-05.txt",
-          "chars": 826,
+          "chars": 1145,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-05.json",
+          "words": 554
         },
         {
           "key": "ch7-06",
-          "title": "車路雲一體化：智能交通不是單車問題",
+          "title": "第 6 段·Findings 期刊研究（20",
           "src": "ch7/ch7-06.mp3",
           "plannedSrc": "ch7/ch7-06.mp3",
           "textFile": "text/ch7-06.txt",
-          "chars": 798,
+          "chars": 332,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch7-07",
-          "title": "安全認證與責任分配：事故不能只由算法解釋",
-          "src": "ch7/ch7-07.mp3",
-          "plannedSrc": "ch7/ch7-07.mp3",
-          "textFile": "text/ch7-07.txt",
-          "chars": 817,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch7-08",
-          "title": "城市交通系統：自動化需要與公共政策協同",
-          "src": "ch7/ch7-08.mp3",
-          "plannedSrc": "ch7/ch7-08.mp3",
-          "textFile": "text/ch7-08.txt",
-          "chars": 745,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch7-06.json",
+          "words": 162
         }
       ]
     },
     "ch8": {
       "title": "第八章　腦機接口與精準醫療",
-      "sheetIndex": 17,
+      "sheetIndex": 20,
       "tracks": [
         {
           "key": "ch8-01",
-          "title": "神經解碼：從腦電信號到運動意圖",
+          "title": "第 1 段·腦機接口與精準醫療",
           "src": "ch8/ch8-01.mp3",
           "plannedSrc": "ch8/ch8-01.mp3",
           "textFile": "text/ch8-01.txt",
-          "chars": 813,
+          "chars": 1064,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-01.json",
+          "words": 531
         },
         {
           "key": "ch8-02",
-          "title": "植入式 BCI 的臨床證據邊界",
+          "title": "第 2 段·個案視頻與媒體報導不能替代隨機對",
           "src": "ch8/ch8-02.mp3",
           "plannedSrc": "ch8/ch8-02.mp3",
           "textFile": "text/ch8-02.txt",
-          "chars": 885,
+          "chars": 985,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-02.json",
+          "words": 502
         },
         {
           "key": "ch8-03",
-          "title": "AI 醫療影像：從輔助閱片到診斷責任",
+          "title": "第 3 段·一項系統性綜述（JAMA Net",
           "src": "ch8/ch8-03.mp3",
           "plannedSrc": "ch8/ch8-03.mp3",
           "textFile": "text/ch8-03.txt",
-          "chars": 939,
+          "chars": 1198,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-03.json",
+          "words": 556
         },
         {
           "key": "ch8-04",
-          "title": "機械臂、手術機器人與介入治療",
+          "title": "第 4 段·精準醫療：基因、蛋白質與臨床數據",
           "src": "ch8/ch8-04.mp3",
           "plannedSrc": "ch8/ch8-04.mp3",
           "textFile": "text/ch8-04.txt",
-          "chars": 792,
+          "chars": 1151,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-04.json",
+          "words": 570
         },
         {
           "key": "ch8-05",
-          "title": "精準醫療：基因、蛋白質與臨床數據的整合",
+          "title": "第 5 段·目前未取得「連續監測降低全人群住",
           "src": "ch8/ch8-05.mp3",
           "plannedSrc": "ch8/ch8-05.mp3",
           "textFile": "text/ch8-05.txt",
-          "chars": 833,
+          "chars": 1126,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-05.json",
+          "words": 514
         },
         {
           "key": "ch8-06",
-          "title": "數字生物標記與連續監測",
+          "title": "第 6 段·推測：PCCP 與上市後監測會成",
           "src": "ch8/ch8-06.mp3",
           "plannedSrc": "ch8/ch8-06.mp3",
           "textFile": "text/ch8-06.txt",
-          "chars": 849,
+          "chars": 943,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch8-07",
-          "title": "醫療 AI 的監管、隱私與責任",
-          "src": "ch8/ch8-07.mp3",
-          "plannedSrc": "ch8/ch8-07.mp3",
-          "textFile": "text/ch8-07.txt",
-          "chars": 860,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch8-08",
-          "title": "神經倫理與可及性：技術進步不能只服務少數人",
-          "src": "ch8/ch8-08.mp3",
-          "plannedSrc": "ch8/ch8-08.mp3",
-          "textFile": "text/ch8-08.txt",
-          "chars": 812,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch8-06.json",
+          "words": 465
         }
       ]
     },
     "ch9": {
       "title": "第九章　太空科技與商業航天",
-      "sheetIndex": 18,
+      "sheetIndex": 21,
       "tracks": [
         {
           "key": "ch9-01",
-          "title": "可重複使用火箭：回收不是終點，而是成本結構改變",
+          "title": "第 1 段·太空科技與商業航天",
           "src": "ch9/ch9-01.mp3",
           "plannedSrc": "ch9/ch9-01.mp3",
           "textFile": "text/ch9-01.txt",
-          "chars": 848,
+          "chars": 1085,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-01.json",
+          "words": 544
         },
         {
           "key": "ch9-02",
-          "title": "衛星星座與頻譜軌道：太空資源的競爭",
+          "title": "第 2 段·頻譜與軌道不是無限資源；衛星之間",
           "src": "ch9/ch9-02.mp3",
           "plannedSrc": "ch9/ch9-02.mp3",
           "textFile": "text/ch9-02.txt",
-          "chars": 809,
+          "chars": 1162,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-02.json",
+          "words": 549
         },
         {
           "key": "ch9-03",
-          "title": "商業航天的製造化：從定製項目到批量生產",
+          "title": "第 3 段·推測：歐美頭部廠商會把圖盧茲等基",
           "src": "ch9/ch9-03.mp3",
           "plannedSrc": "ch9/ch9-03.mp3",
           "textFile": "text/ch9-03.txt",
-          "chars": 842,
+          "chars": 1126,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-03.json",
+          "words": 561
         },
         {
           "key": "ch9-04",
-          "title": "太空遙感與數據服務：衛星只是數據入口",
+          "title": "第 4 段·月球經濟須先證明著陸、通信、能源",
           "src": "ch9/ch9-04.mp3",
           "plannedSrc": "ch9/ch9-04.mp3",
           "textFile": "text/ch9-04.txt",
-          "chars": 846,
+          "chars": 1053,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-04.json",
+          "words": 544
         },
         {
           "key": "ch9-05",
-          "title": "深空探測與月球經濟：科學目標與商業閉環",
+          "title": "第 5 段·ESA《Annual Space",
           "src": "ch9/ch9-05.mp3",
           "plannedSrc": "ch9/ch9-05.mp3",
           "textFile": "text/ch9-05.txt",
-          "chars": 857,
+          "chars": 1099,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-05.json",
+          "words": 478
         },
         {
           "key": "ch9-06",
-          "title": "太空安全與可持續性：碎片、干擾與責任",
+          "title": "第 6 段·推測：全球發射需求將繼續增長，但",
           "src": "ch9/ch9-06.mp3",
           "plannedSrc": "ch9/ch9-06.mp3",
           "textFile": "text/ch9-06.txt",
-          "chars": 812,
+          "chars": 982,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch9-07",
-          "title": "發射市場與地緣政治：成本、准入與供應鏈",
-          "src": "ch9/ch9-07.mp3",
-          "plannedSrc": "ch9/ch9-07.mp3",
-          "textFile": "text/ch9-07.txt",
-          "chars": 919,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch9-08",
-          "title": "太空 AI 與自主運行：從遙控到在軌決策",
-          "src": "ch9/ch9-08.mp3",
-          "plannedSrc": "ch9/ch9-08.mp3",
-          "textFile": "text/ch9-08.txt",
-          "chars": 875,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch9-06.json",
+          "words": 505
         }
       ]
     },
     "ch10": {
       "title": "第十章　網絡安全與可信 AI",
-      "sheetIndex": 19,
+      "sheetIndex": 22,
       "tracks": [
         {
           "key": "ch10-01",
-          "title": "可信 AI：安全、對齊與可驗證的邊界",
+          "title": "第 1 段·網絡安全與可信 AI",
           "src": "ch10/ch10-01.mp3",
           "plannedSrc": "ch10/ch10-01.mp3",
           "textFile": "text/ch10-01.txt",
-          "chars": 807,
+          "chars": 1085,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-01.json",
+          "words": 535
         },
         {
           "key": "ch10-02",
-          "title": "模型安全與供應鏈：從權重到插件",
+          "title": "第 2 段·提示注入難以靠單一提示詞或安全對",
           "src": "ch10/ch10-02.mp3",
           "plannedSrc": "ch10/ch10-02.mp3",
           "textFile": "text/ch10-02.txt",
-          "chars": 725,
+          "chars": 1112,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-02.json",
+          "words": 569
         },
         {
           "key": "ch10-03",
-          "title": "AI 驅動的網絡攻防：自動化提高速度，也提高誤傷風險",
+          "title": "第 3 段·個人資料保護的技術鏈包括數據最小",
           "src": "ch10/ch10-03.mp3",
           "plannedSrc": "ch10/ch10-03.mp3",
           "textFile": "text/ch10-03.txt",
-          "chars": 674,
+          "chars": 1194,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-03.json",
+          "words": 613
         },
         {
           "key": "ch10-04",
-          "title": "數據隱私與合規：匿名化不等於不可識別",
+          "title": "第 4 段·推測：在新聞、選舉、金融客服與版",
           "src": "ch10/ch10-04.mp3",
           "plannedSrc": "ch10/ch10-04.mp3",
           "textFile": "text/ch10-04.txt",
-          "chars": 698,
+          "chars": 1182,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-04.json",
+          "words": 619
         },
         {
           "key": "ch10-05",
-          "title": "深度偽造與內容完整性：證據鏈比真假判斷更重要",
+          "title": "第 5 段·AI 工具與自動化會同時提升攻防",
           "src": "ch10/ch10-05.mp3",
           "plannedSrc": "ch10/ch10-05.mp3",
           "textFile": "text/ch10-05.txt",
-          "chars": 681,
+          "chars": 1110,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch10-06",
-          "title": "身份、權限與 Agent 安全：讓智能體有邊界",
-          "src": "ch10/ch10-06.mp3",
-          "plannedSrc": "ch10/ch10-06.mp3",
-          "textFile": "text/ch10-06.txt",
-          "chars": 723,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch10-07",
-          "title": "關鍵基礎設施與國家安全：網絡韌性",
-          "src": "ch10/ch10-07.mp3",
-          "plannedSrc": "ch10/ch10-07.mp3",
-          "textFile": "text/ch10-07.txt",
-          "chars": 724,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch10-08",
-          "title": "治理與責任：法規、標準與企業內控",
-          "src": "ch10/ch10-08.mp3",
-          "plannedSrc": "ch10/ch10-08.mp3",
-          "textFile": "text/ch10-08.txt",
-          "chars": 786,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch10-05.json",
+          "words": 550
         }
       ]
     },
     "ch11": {
       "title": "第十一章　新材料與先進製造",
-      "sheetIndex": 20,
+      "sheetIndex": 23,
       "tracks": [
         {
           "key": "ch11-01",
-          "title": "先進材料：從實驗室性能到量產一致性",
+          "title": "第 1 段·新材料與先進製造",
           "src": "ch11/ch11-01.mp3",
           "plannedSrc": "ch11/ch11-01.mp3",
           "textFile": "text/ch11-01.txt",
-          "chars": 722,
+          "chars": 1085,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-01.json",
+          "words": 588
         },
         {
           "key": "ch11-02",
-          "title": "電池材料與儲能：能量密度之外的安全與壽命",
+          "title": "第 2 段·半固態（混合電解質）與全固態的成",
           "src": "ch11/ch11-02.mp3",
           "plannedSrc": "ch11/ch11-02.mp3",
           "textFile": "text/ch11-02.txt",
-          "chars": 724,
+          "chars": 1054,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-02.json",
+          "words": 540
         },
         {
           "key": "ch11-03",
-          "title": "半導體與散熱材料：算力的物理邊界",
+          "title": "第 3 段·碳纖維複合材料由碳纖維與熱固性樹",
           "src": "ch11/ch11-03.mp3",
           "plannedSrc": "ch11/ch11-03.mp3",
           "textFile": "text/ch11-03.txt",
-          "chars": 741,
+          "chars": 1120,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-03.json",
+          "words": 605
         },
         {
           "key": "ch11-04",
-          "title": "輕量化與高強度材料：交通與機器人的共同需求",
+          "title": "第 4 段·Science（2025-11）",
           "src": "ch11/ch11-04.mp3",
           "plannedSrc": "ch11/ch11-04.mp3",
           "textFile": "text/ch11-04.txt",
-          "chars": 767,
+          "chars": 1042,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-04.json",
+          "words": 517
         },
         {
           "key": "ch11-05",
-          "title": "鈣鈦礦與光伏材料：效率、穩定性與封裝",
+          "title": "第 5 段·增材製造（3D 列印）以數字模型",
           "src": "ch11/ch11-05.mp3",
           "plannedSrc": "ch11/ch11-05.mp3",
           "textFile": "text/ch11-05.txt",
-          "chars": 784,
+          "chars": 1125,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-05.json",
+          "words": 584
         },
         {
           "key": "ch11-06",
-          "title": "生物材料與醫療器件：相容性是第一門檻",
+          "title": "第 6 段·IEA《Global Criti",
           "src": "ch11/ch11-06.mp3",
           "plannedSrc": "ch11/ch11-06.mp3",
           "textFile": "text/ch11-06.txt",
-          "chars": 736,
+          "chars": 314,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch11-07",
-          "title": "先進製造：增材、激光與自動化的尺度效應",
-          "src": "ch11/ch11-07.mp3",
-          "plannedSrc": "ch11/ch11-07.mp3",
-          "textFile": "text/ch11-07.txt",
-          "chars": 749,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
-        },
-        {
-          "key": "ch11-08",
-          "title": "材料供應鏈與回收：資源安全的新戰場",
-          "src": "ch11/ch11-08.mp3",
-          "plannedSrc": "ch11/ch11-08.mp3",
-          "textFile": "text/ch11-08.txt",
-          "chars": 773,
-          "status": "ready",
-          "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch11-06.json",
+          "words": 148
         }
       ]
     },
     "ch12": {
       "title": "第十二章　生物科技與生命科學",
-      "sheetIndex": 21,
+      "sheetIndex": 24,
       "tracks": [
         {
           "key": "ch12-01",
-          "title": "基因編輯與基因治療：精準修復的安全邊界",
+          "title": "第 1 段·生物科技與生命科學",
           "src": "ch12/ch12-01.mp3",
           "plannedSrc": "ch12/ch12-01.mp3",
           "textFile": "text/ch12-01.txt",
-          "chars": 893,
+          "chars": 1078,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-01.json",
+          "words": 550
         },
         {
           "key": "ch12-02",
-          "title": "mRNA 與核酸藥物：平台能力與適應症選擇",
+          "title": "第 2 段·mRNA 不是「萬能平台」：免疫",
           "src": "ch12/ch12-02.mp3",
           "plannedSrc": "ch12/ch12-02.mp3",
           "textFile": "text/ch12-02.txt",
-          "chars": 855,
+          "chars": 1122,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-02.json",
+          "words": 543
         },
         {
           "key": "ch12-03",
-          "title": "蛋白質設計與 AI 製藥：從結構預測到臨床驗證",
+          "title": "第 3 段·Stanford HAI《AI ",
           "src": "ch12/ch12-03.mp3",
           "plannedSrc": "ch12/ch12-03.mp3",
           "textFile": "text/ch12-03.txt",
-          "chars": 878,
+          "chars": 1137,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-03.json",
+          "words": 566
         },
         {
           "key": "ch12-04",
-          "title": "細胞治療與再生醫學：個性化製造的成本難題",
+          "title": "第 4 段·合成生物學以工程化方式設計生物系",
           "src": "ch12/ch12-04.mp3",
           "plannedSrc": "ch12/ch12-04.mp3",
           "textFile": "text/ch12-04.txt",
-          "chars": 824,
+          "chars": 1053,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-04.json",
+          "words": 505
         },
         {
           "key": "ch12-05",
-          "title": "合成生物學：把生物變成可編程工廠",
+          "title": "第 5 段·生物標記改善（如斑塊減少）不等於",
           "src": "ch12/ch12-05.mp3",
           "plannedSrc": "ch12/ch12-05.mp3",
           "textFile": "text/ch12-05.txt",
-          "chars": 911,
+          "chars": 1198,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-05.json",
+          "words": 577
         },
         {
           "key": "ch12-06",
-          "title": "腦科學與神經藥物：理解機制才能提高成功率",
+          "title": "第 6 段·FDA 於 2024 年 7 月",
           "src": "ch12/ch12-06.mp3",
           "plannedSrc": "ch12/ch12-06.mp3",
           "textFile": "text/ch12-06.txt",
-          "chars": 991,
+          "chars": 1141,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/ch12-06.json",
+          "words": 522
+        }
+      ]
+    },
+    "week01": {
+      "title": "本週鏈條｜2026 年第 52 週",
+      "sheetIndex": 3,
+      "tracks": [
+        {
+          "key": "week01-01",
+          "title": "第 1 段·本週鏈條",
+          "src": "week01/week01-01.mp3",
+          "plannedSrc": "week01/week01-01.mp3",
+          "textFile": "text/week01.txt",
+          "chars": 1237,
+          "status": "ready",
+          "voice": "廣東話女聲（HiuMaan）",
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/week01-01.json",
+          "words": 662
+        }
+      ]
+    },
+    "day09": {
+      "title": "第 9 篇｜2027.01.01",
+      "sheetIndex": 12,
+      "tracks": [
+        {
+          "key": "day09-01",
+          "title": "第 1 段·2027 年元旦，前沿科技同時走",
+          "src": "day09/day09-01.mp3",
+          "plannedSrc": "day09/day09-01.mp3",
+          "textFile": "text/day09-01.txt",
+          "chars": 1199,
+          "status": "ready",
+          "voice": "廣東話女聲（HiuMaan）",
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day09-01.json",
+          "words": 551
         },
         {
-          "key": "ch12-07",
-          "title": "數據驅動的生命科學：電子病歷、組學與真實世界證據",
-          "src": "ch12/ch12-07.mp3",
-          "plannedSrc": "ch12/ch12-07.mp3",
-          "textFile": "text/ch12-07.txt",
-          "chars": 925,
+          "key": "day09-02",
+          "title": "第 2 段·邁阿密大學米勒醫學院於 12 月",
+          "src": "day09/day09-02.mp3",
+          "plannedSrc": "day09/day09-02.mp3",
+          "textFile": "text/day09-02.txt",
+          "chars": 1174,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day09-02.json",
+          "words": 588
         },
         {
-          "key": "ch12-08",
-          "title": "生物安全與倫理治理：技術擴散需要共同規則",
-          "src": "ch12/ch12-08.mp3",
-          "plannedSrc": "ch12/ch12-08.mp3",
-          "textFile": "text/ch12-08.txt",
-          "chars": 793,
+          "key": "day09-03",
+          "title": "第 3 段·該機構同時指出，日本古河電工一處",
+          "src": "day09/day09-03.mp3",
+          "plannedSrc": "day09/day09-03.mp3",
+          "textFile": "text/day09-03.txt",
+          "chars": 1134,
           "status": "ready",
           "voice": "廣東話女聲（HiuMaan）",
-          "engineVoice": "zh-HK-HiuMaanNeural"
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day09-03.json",
+          "words": 565
+        },
+        {
+          "key": "day09-04",
+          "title": "第 4 段·River-1-Base 以稀疏",
+          "src": "day09/day09-04.mp3",
+          "plannedSrc": "day09/day09-04.mp3",
+          "textFile": "text/day09-04.txt",
+          "chars": 288,
+          "status": "ready",
+          "voice": "廣東話女聲（HiuMaan）",
+          "engineVoice": "zh-HK-HiuMaanNeural",
+          "wordsFile": "words/day09-04.json",
+          "words": 151
         }
       ]
     }
   }
 };
-(function(m){m.index={};var map={"2": "intro", "3": "day01", "4": "day02", "5": "day03", "6": "day04", "7": "day05", "8": "day06", "9": "day07", "11": "ch1", "12": "ch2", "13": "ch3", "14": "ch4", "15": "ch5", "16": "ch6", "17": "ch7", "18": "ch8", "19": "ch9", "20": "ch10", "21": "ch11", "22": "ch12"};Object.keys(map).forEach(function(i){if(m.pages[map[i]])m.index[i]=m.pages[map[i]];});})(window.FTJ_AUDIO_MANIFEST);
