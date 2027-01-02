@@ -23,18 +23,19 @@ window.FTJ_AUDIO_MANIFEST = {
     "9": "day06",
     "10": "day07",
     "11": "day08",
-    "13": "ch1",
-    "14": "ch2",
-    "15": "ch3",
-    "16": "ch4",
-    "17": "ch5",
-    "18": "ch6",
-    "19": "ch7",
-    "20": "ch8",
-    "21": "ch9",
-    "22": "ch10",
-    "23": "ch11",
-    "24": "ch12",
+    "13": "day10",
+    "14": "ch1",
+    "15": "ch2",
+    "16": "ch3",
+    "17": "ch4",
+    "18": "ch5",
+    "19": "ch6",
+    "20": "ch7",
+    "21": "ch8",
+    "22": "ch9",
+    "23": "ch10",
+    "24": "ch11",
+    "25": "ch12",
     "12": "day09"
   },
   "pages": {
@@ -374,7 +375,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch1": {
       "title": "第一章　本週總覽",
-      "sheetIndex": 13,
+      "sheetIndex": 14,
       "tracks": [
         {
           "key": "ch1-01",
@@ -432,7 +433,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch2": {
       "title": "第二章　AI 模型與智能體",
-      "sheetIndex": 14,
+      "sheetIndex": 15,
       "tracks": [
         {
           "key": "ch2-01",
@@ -516,7 +517,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch3": {
       "title": "第三章　半導體與芯片設計",
-      "sheetIndex": 15,
+      "sheetIndex": 16,
       "tracks": [
         {
           "key": "ch3-01",
@@ -600,7 +601,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch4": {
       "title": "第四章　機器人與物理 AI",
-      "sheetIndex": 16,
+      "sheetIndex": 17,
       "tracks": [
         {
           "key": "ch4-01",
@@ -684,7 +685,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch5": {
       "title": "第五章　量子計算與糾錯",
-      "sheetIndex": 17,
+      "sheetIndex": 18,
       "tracks": [
         {
           "key": "ch5-01",
@@ -781,7 +782,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch6": {
       "title": "第六章　能源與電力系統",
-      "sheetIndex": 18,
+      "sheetIndex": 19,
       "tracks": [
         {
           "key": "ch6-01",
@@ -906,7 +907,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch7": {
       "title": "第七章　自動駕駛與智能交通",
-      "sheetIndex": 19,
+      "sheetIndex": 20,
       "tracks": [
         {
           "key": "ch7-01",
@@ -990,7 +991,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch8": {
       "title": "第八章　腦機接口與精準醫療",
-      "sheetIndex": 20,
+      "sheetIndex": 21,
       "tracks": [
         {
           "key": "ch8-01",
@@ -1074,7 +1075,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch9": {
       "title": "第九章　太空科技與商業航天",
-      "sheetIndex": 21,
+      "sheetIndex": 22,
       "tracks": [
         {
           "key": "ch9-01",
@@ -1158,7 +1159,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch10": {
       "title": "第十章　網絡安全與可信 AI",
-      "sheetIndex": 22,
+      "sheetIndex": 23,
       "tracks": [
         {
           "key": "ch10-01",
@@ -1229,7 +1230,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch11": {
       "title": "第十一章　新材料與先進製造",
-      "sheetIndex": 23,
+      "sheetIndex": 24,
       "tracks": [
         {
           "key": "ch11-01",
@@ -1313,7 +1314,7 @@ window.FTJ_AUDIO_MANIFEST = {
     },
     "ch12": {
       "title": "第十二章　生物科技與生命科學",
-      "sheetIndex": 24,
+      "sheetIndex": 25,
       "tracks": [
         {
           "key": "ch12-01",
@@ -1471,6 +1472,13 @@ window.FTJ_AUDIO_MANIFEST = {
           "words": 151
         }
       ]
+    },
+    "day10": {
+      "title": "2027-01-02 日誌 10（廣東話 HiuMaan 音頻待製作）",
+      "sheetIndex": 13,
+      "status": "pending",
+      "voice": "廣東話女聲（HiuMaan）",
+      "tracks": []
     }
   }
 };
