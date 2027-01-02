@@ -1,6 +1,6 @@
 {
-  "name": "前沿科技日誌",
-  "short_name": "科技日誌",
+  "name": "戰略科技日誌",
+  "short_name": "戰略科技日誌",
   "description": "Frontier Tech Journal：AI、半導體、機器人、量子、能源與醫療科技每日觀察。",
   "start_url": "./",
   "scope": "./",
