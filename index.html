@@ -1428,7 +1428,7 @@ window.FTJ_AUDIO_MANIFEST = {
     "words": "audio/words/<key>.json：edge-tts WordBoundary（offset/duration 100ns→秒），與音檔同一次合成"
   },
   "generatedAt": "2026-12-31",
-  "sheetIndex": {
+  "index": {
     "2": "intro",
     "3": "week01",
     "4": "day01",
@@ -3017,7 +3017,11 @@ window.FTJ_AUDIO_MANIFEST = {
     }
     if(!entry){
       var idx = sheetIndex(sheet);
-      if(MANIFEST.index && MANIFEST.index[String(idx)]) entry = MANIFEST.index[String(idx)];
+      var idxMap = MANIFEST.index || MANIFEST.sheetIndex;
+      if(idxMap && idxMap[String(idx)]) {
+        var mappedKey = idxMap[String(idx)];
+        entry = (typeof mappedKey === 'string' && MANIFEST.pages[mappedKey]) ? MANIFEST.pages[mappedKey] : mappedKey;
+      }
     }
     if(entry){
       var tracks = [];
@@ -3732,7 +3736,7 @@ window.FTJ_AUDIO_MANIFEST = {
     var all = document.querySelectorAll('.sheet'), idx = -1;
     for (var i = 0; i < all.length; i++) { if (all[i] === act) { idx = i; break; } }
     if (idx < 0) return null;
-    var e = man.index && man.index[String(idx)];
+    var e = (man.index || man.sheetIndex) && (man.index || man.sheetIndex)[String(idx)];
     if (!e) return null;
     if (typeof e === 'string') return man.pages[e] ? e : null;
     for (var k2 in man.pages) { if (man.pages[k2] === e) return k2; }   /* index 內存的是頁面物件 */
